@@ -1,0 +1,257 @@
+{% extends "layouts/base_sneat.html" %}
+{% block content %}
+
+<!-- ====================================================== -->
+<!-- 💎 CABEÇALHO (Mobile-first) -->
+<!-- ====================================================== -->
+<div class="text-center mb-4">
+  <h4 class="fw-bold text-primary mb-1">
+    <i class="bx bx-barcode-alt"></i> Gerador de Etiquetas EAN-13
+  </h4>
+  <p class="text-muted small mb-2">Crie folhas A4 com 40 etiquetas prontas para impressão.</p>
+
+  <!-- 🔹 Botão Histórico (agora visível e clicável) -->
+  <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalHistorico">
+    <i class="bx bx-time-five"></i> Histórico de Lotes
+  </button>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- 🧾 CARD DE CONFIGURAÇÃO -->
+<!-- ====================================================== -->
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+  <div class="card-body pb-4">
+    <form id="formGerarEtiquetas" class="d-flex flex-column gap-3">
+
+      <!-- 🎁 Dados do Lote -->
+      <div>
+        <div class="badge bg-primary-subtle text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
+          <i class="bx bx-package me-1"></i> Dados do Lote
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="marca" class="form-label fw-semibold text-muted small mb-1">Marca</label>
+            <input type="text" class="form-control" id="marca" name="marca"
+                   value="Rafaela Giorgio Acessórios">
+          </div>
+          <div class="col-12">
+            <label for="lote" class="form-label fw-semibold text-muted small mb-1">Nome do Lote</label>
+            <input type="text" class="form-control" id="lote" name="lote" readonly>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🧮 Quantidades -->
+      <div>
+        <div class="badge bg-primary-subtle text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
+          <i class="bx bx-barcode me-1"></i> Quantidades
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="total" class="form-label fw-semibold text-muted small mb-1">
+              Quantidade total
+            </label>
+            <input type="number" class="form-control" id="total" name="total"
+                   placeholder="Ex: 40" required min="1">
+            <small class="text-muted">
+              Cada folha A4 comporta <strong>40 etiquetas</strong> (4 × 10).
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔄 Pergunta de Reimpressão -->
+      <div class="mt-2">
+        <div class="badge bg-primary-subtle text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
+          <i class="bx bx-revision me-1"></i> Reimpressão (opcional)
+        </div>
+
+        <div class="bg-light rounded-3 p-3">
+          <p class="text-muted small mb-2">
+            Deseja reimprimir etiquetas já geradas anteriormente?
+          </p>
+          <p class="text-muted small mb-2">
+            <strong>Exemplo:</strong> você já imprimiu 40 etiquetas ontem, mas precisa reimprimir
+            5 unidades do mesmo código porque algumas foram perdidas.
+          </p>
+
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="ativarReimpressao">
+            <label class="form-check-label fw-semibold small" for="ativarReimpressao">
+              Sim, quero reimprimir etiquetas já existentes
+            </label>
+          </div>
+
+          <!-- Campos de reimpressão -->
+          <div id="camposReimpressao" class="row g-3" style="display:none;">
+            <div class="col-12">
+              <label for="repeat_code" class="form-label fw-semibold text-muted small mb-1">
+                Código EAN-13 para reimpressão
+              </label>
+              <input type="text" class="form-control campo-reimp" id="repeat_code" name="repeat_code"
+                     placeholder="Ex: 9995587134242" maxlength="13" disabled>
+            </div>
+            <div class="col-12">
+              <label for="repeat_count" class="form-label fw-semibold text-muted small mb-1">
+                Quantidade para reimpressão
+              </label>
+              <input type="number" class="form-control campo-reimp" id="repeat_count" name="repeat_count"
+                     placeholder="Ex: 5" min="1" disabled>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🎨 Layout (informativo) -->
+      <div>
+        <div class="badge bg-primary-subtle text-primary fw-semibold mb-2 px-3 py-2 rounded-pill">
+          <i class="bx bx-paint me-1"></i> Layout (prévia)
+        </div>
+        <p class="text-muted small mb-0">
+          Layout padrão <strong>A4 – 4×10</strong>.  
+          Em breve será possível personalizar logo, preço e nome.
+        </p>
+      </div>
+
+      <!-- 🧭 Botão principal -->
+      <div class="mt-2">
+        <button type="submit" class="btn btn-primary w-100 py-3 fw-semibold shadow-sm">
+          <i class="bx bx-cog bx-spin me-1"></i> Gerar Etiquetas
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- 👁️ PRÉVIA E DICAS -->
+<!-- ====================================================== -->
+<div class="card border-0 shadow-sm rounded-4 mb-5">
+  <div class="card-body">
+
+    <!-- 🔹 Mensagens -->
+    <div id="msgResultado" class="mb-3"></div>
+
+    <!-- 🔹 Pré-visualização -->
+    <div id="previewContainer" class="previewContainer border border-dashed rounded-4 text-center bg-light">
+      <div class="d-flex flex-column align-items-center justify-content-center h-100 p-3">
+        <i class="bx bx-search-alt-2 fs-3 text-muted mb-2"></i>
+        <p class="text-muted small mb-3">
+          Gere um lote para visualizar a prévia aqui.<br>
+          Mostraremos uma folha A4 simulada com 40 etiquetas.
+        </p>
+
+        <!-- 🔸 Botão Gerar PDF (abre em nova aba) -->
+        <a id="btnGerarPDF"
+            class="btn btn-outline-primary btn-sm w-100 w-md-auto mt-2 disabled"
+            href="#"
+            target="_blank"
+            aria-disabled="true" rel="noopener">
+        <i class="bx bx-printer"></i> Gerar PDF das Etiquetas
+        </a>
+      </div>
+    </div>
+
+    <!-- 🔹 Dicas de impressão -->
+    <div class="alert bg-primary-subtle text-dark mt-3 small rounded-4 border-0 p-2 text-center" role="alert">
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <span><i class="bx bx-printer text-primary"></i> Escala 100 %</span>
+        <span><i class="bx bx-border-none text-primary"></i> Margens Nenhuma</span>
+        <span><i class="bx bx-image text-primary"></i> Fundo Ativado</span>
+        <span><i class="bx bx-file text-primary"></i> A4 Retrato</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- 🕒 MODAL: HISTÓRICO DE LOTES -->
+<!-- ====================================================== -->
+<div class="modal fade" id="modalHistorico" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          <i class="bx bx-time-five"></i> Histórico de Lotes de Etiquetas
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="historicoContainer">
+        <div class="text-center py-4 text-muted">
+          <i class="bx bx-loader-alt bx-spin fs-2"></i><br>
+          Carregando histórico...
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block scripts %}
+<!-- ====================================================== -->
+<!-- 📜 Script externo -->
+<!-- ====================================================== -->
+<script src="{{ url_for('static', path='js/etiquetas.js') }}"></script>
+
+<!-- ====================================================== -->
+<!-- 🎨 Estilos adicionais -->
+<!-- ====================================================== -->
+<style>
+  /* Inputs de reimpressão */
+  #camposReimpressao .campo-reimp {
+    background-color: #ffffff !important;
+    color: #333 !important;
+    border: 1px solid #ccc !important;
+    opacity: 1 !important;
+    transition: background-color 0.3s ease;
+  }
+  #camposReimpressao .campo-reimp:disabled {
+    background-color: #ffffff !important;
+    color: #555 !important;
+  }
+
+  /* Caixa de pré-visualização */
+  .previewContainer {
+    min-height: 180px;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .previewContainer p {
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+  @media (min-width: 768px) {
+    .previewContainer {
+      min-height: 260px;
+      padding: 2rem;
+    }
+  }
+
+  /* Botão PDF */
+  #btnGerarPDF {
+    transition: all 0.3s ease;
+  }
+  #btnGerarPDF:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  /* Links tipo botão desabilitados */
+  #btnGerarPDF.disabled,
+  #btnGerarPDF[aria-disabled="true"] {
+    opacity: 0.6;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+</style>
+{% endblock %}

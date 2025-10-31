@@ -1,0 +1,610 @@
+{% extends "layouts/base_sneat.html" %}
+{% block content %}
+
+<style>
+  /* ======================================================
+     💫 BOTÕES FLUTUANTES (Mobile)
+  ====================================================== */
+  .btn-flutuante-container {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    z-index: 2000;
+    animation: fadeUp 0.6s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-flutuante {
+    border-radius: 50px;
+    background-color: #6f42c1;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    border: none;
+  }
+
+  .btn-flutuante i {
+    font-size: 24px;
+  }
+
+  .btn-flutuante .label {
+    margin-left: 8px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .btn-flutuante:hover {
+    background-color: #7c4dff;
+    transform: scale(1.08);
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 📱 Botões flutuantes no mobile (compactos) */
+  @media (max-width: 576px) {
+    .btn-flutuante {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      padding: 0;
+    }
+
+    .btn-flutuante .label {
+      display: none;
+    }
+  }
+
+  /* ======================================================
+     🪟 MODAL DE CADASTRO DE PRODUTO
+  ====================================================== */
+  .modal-content {
+    border-radius: 1rem;
+  }
+
+  .modal-header {
+    background: linear-gradient(90deg, #6f42c1, #8b5cf6);
+  }
+
+  .modal-header h5 i {
+    font-size: 18px;
+  }
+
+  .form-control-lg,
+  .form-select-lg {
+    font-size: 0.95rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.6rem;
+  }
+
+  .modal-footer {
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+  }
+
+  /* 🧭 Ajuste de tamanho do modal */
+  @media (max-width: 768px) {
+    .modal-dialog {
+      width: 95% !important;
+      margin: 0.5rem auto !important;
+    }
+  }
+
+  @media (min-width: 769px) {
+    .modal-dialog {
+      max-width: 680px !important;
+      margin: 1.5rem auto;
+    }
+  }
+
+  /* ======================================================
+     🖼️ EXIBIÇÃO DE IMAGENS DOS PRODUTOS
+  ====================================================== */
+  .card-produto {
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-produto:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  }
+
+  .card-produto img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: center center;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .card-produto:hover img {
+    transform: scale(1.03);
+    filter: brightness(1.05);
+  }
+
+  /* 📱 Mobile — altura reduzida e foco centralizado */
+  @media (max-width: 576px) {
+    .card-produto img {
+      height: 220px;
+    }
+  }
+</style>
+
+
+<!-- ============================= -->
+<!-- 🎯 Cabeçalho da Página -->
+<!-- ============================= -->
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h4 class="fw-bold mb-2">
+    <i class="bx bx-package"></i> Cadastro de Produtos 💍
+  </h4>
+
+  <div class="d-flex gap-2">
+    <!-- ✅ Botão Filtrar (visível apenas no desktop) -->
+    <button class="btn btn-outline-secondary d-none d-md-inline" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFiltros">
+      <i class="bx bx-filter-alt"></i> Filtrar
+    </button>
+
+    <!-- ➕ Botão Novo Produto (desktop) -->
+    <button class="btn btn-primary d-none d-md-inline" id="btnAbrirModalNovoProduto">
+      <i class="bx bx-plus-circle"></i> Novo Produto
+    </button>
+  </div>
+</div>
+
+
+<!-- 📱 Botão flutuante (com rótulo) -->
+<div class="btn-flutuante-container d-md-none">
+  <button class="btn btn-flutuante" id="btnAbrirModalNovoProdutoMobile">
+    <i class="bx bx-plus"></i><span class="label">Novo</span>
+  </button>
+</div>
+
+<!-- ============================= -->
+<!-- 🔍 Campo de busca -->
+<!-- ============================= -->
+<div class="input-group mb-3">
+  <span class="input-group-text"><i class="bx bx-search"></i></span>
+  <input type="text" id="buscaProduto" class="form-control" placeholder="Buscar produto..." />
+  <button class="btn btn-outline-primary" id="btnScanBusca" type="button" title="Ler código de barras">
+    <i class="bx bx-barcode-reader"></i>
+  </button>
+</div>
+
+<!-- Contêiner do leitor (oculto até ser ativado) -->
+<div id="readerBusca" style="width:280px; margin:auto; display:none;"></div>
+
+
+<!-- 📱 Botão flutuante de filtros -->
+<div class="btn-flutuante-container d-md-none" style="bottom: 150px;">
+  <button class="btn btn-flutuante bg-success" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFiltros">
+    <i class="bx bx-filter-alt"></i><span class="label">Filtros</span>
+  </button>
+</div>
+
+<!-- 🧩 Painel lateral de filtros -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasFiltros" aria-labelledby="filtrosLabel">
+  <div class="offcanvas-header bg-light">
+    <h5 class="offcanvas-title" id="filtrosLabel"><i class="bx bx-filter-alt"></i> Filtros</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="formFiltros">
+      <div class="mb-3">
+        <label class="form-label">Nome</label>
+        <input type="text" name="nome" class="form-control" placeholder="Ex: Corrente">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        <input type="text" name="categoria" class="form-control" placeholder="Ex: Colares">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Fornecedor</label>
+        <select name="fornecedor_id" class="form-select">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">Preço mín.</label>
+          <input type="number" step="0.01" name="preco_min" class="form-control">
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">Preço máx.</label>
+          <input type="number" step="0.01" name="preco_max" class="form-control">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">
+        <i class="bx bx-search"></i> Aplicar
+      </button>
+      <button type="button" class="btn btn-light w-100 mt-2" id="limparFiltros">
+        <i class="bx bx-reset"></i> Limpar
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- 📋 Lista de Produtos -->
+<!-- ============================= -->
+
+<!-- 💻 Tabela — visível apenas em telas médias/grandes -->
+<div id="tabelaProdutos" class="table-responsive d-none d-md-block mt-2">
+  <table class="table align-middle table-hover shadow-sm rounded-4">
+    <thead class="table-light">
+      <tr>
+        <th>CÓDIGO</th> 
+        <th>Imagem</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Fornecedor</th>
+        <th>Preço</th>
+        <th>Estoque</th>
+        <th class="text-end">Ações</th>
+      </tr>
+    </thead>
+    <tbody id="listaProdutosDesktop">
+      <tr>
+        <td colspan="7" class="text-center text-muted py-4">Nenhum produto cadastrado</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 📱 Cards — visível apenas em telas pequenas -->
+<div id="listaProdutosMobile" class="row g-3 mt-2 d-md-none">
+  <div class="col-12 text-center text-muted py-4">
+    Nenhum produto cadastrado ainda.
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- 🧾 MODAL 1 — NOVO PRODUTO -->
+<!-- ============================= -->
+<div class="modal fade" id="modalNovoProduto" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header text-white py-3">
+        <h5 class="modal-title fw-semibold">
+          <i class="bx bx-cube-alt me-1"></i> Novo Produto
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="px-4 pt-2 pb-1 bg-light border-bottom">
+        <small class="text-muted">Código interno: <strong id="lblCodigoInternoNovo">—</strong></small>
+      </div>
+
+      <div class="modal-body px-4 py-3">
+        <form id="formProdutoNovo" class="needs-validation" novalidate>
+
+          <!-- 🖼️ Captura de Imagem -->
+          <div class="text-center mb-4">
+            <label class="form-label fw-bold fs-6 mb-2 d-block">Foto do Produto</label>
+
+            <div class="d-flex justify-content-center gap-2 mb-2 flex-wrap">
+              <button type="button" id="btnAbrirCameraNovo" class="btn btn-outline-primary px-3">
+                <i class="bx bx-camera"></i> Tirar Foto
+              </button>
+              <button type="button" id="btnEscolherArquivoNovo" class="btn btn-outline-secondary px-3">
+                <i class="bx bx-upload"></i> Escolher Arquivo
+              </button>
+            </div>
+
+            <input type="file" id="foto_produto_novo" name="foto_produto"
+                   accept="image/*"
+                   style="opacity:0;width:1px;height:1px;position:absolute;z-index:-1;">
+
+            <div id="cameraContainerNovo" class="d-none mt-3">
+              <video id="videoPreviewNovo" autoplay playsinline class="rounded shadow-sm"
+                     style="width:100%;max-width:380px;"></video>
+              <div class="mt-2">
+                <button type="button" id="btnCapturarNovo" class="btn btn-success btn-sm me-2">📸 Capturar</button>
+                <button type="button" id="btnFecharCameraNovo" class="btn btn-danger btn-sm">❌ Fechar</button>
+              </div>
+            </div>
+
+            <img id="previewImagemNovo" src="" alt=""
+                 class="mt-3 img-thumbnail d-none shadow-sm"
+                 style="width:200px;height:200px;object-fit:cover;">
+          </div>
+
+          <!-- 🔤 Campos principais -->
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="nomeNovo" class="form-label">Nome</label>
+              <input type="text" id="nomeNovo" name="nome" class="form-control form-control-lg" required
+                     placeholder="Ex: Brinco argola dourada">
+            </div>
+
+            <div class="col-12">
+              <label for="descricaoNovo" class="form-label">Descrição</label>
+              <textarea id="descricaoNovo" name="descricao"
+                        class="form-control form-control-lg" rows="4" style="resize:none;"
+                        placeholder="Ex: Peça folheada a ouro 18k, antialérgica, tamanho médio, acabamento polido e detalhes em zircônia cúbica."></textarea>
+            </div>
+
+            <div class="col-12 col-md-8">
+              <label class="form-label">Código de Barras</label>
+              <div class="input-group">
+                <input type="text" id="codigo_barras_novo" name="codigo_barras"
+                       class="form-control form-control-lg"
+                       placeholder="Escaneie ou digite o código">
+                <button type="button" class="btn btn-outline-primary" id="btnScanNovo">
+                  <i class="bx bx-barcode-reader"></i>
+                </button>
+              </div>
+              <div id="readerNovo" style="width:280px;margin:auto;display:none;"></div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Categoria</label>
+              <select class="form-select form-select-lg" name="categoria">
+                <option>Brincos</option>
+                <option>Anéis</option>
+                <option>Pulseiras</option>
+                <option>Colares</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Fornecedor</label>
+              <select id="fornecedorNovo" name="fornecedor_id" class="form-select form-select-lg">
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label">Preço Venda (R$)</label>
+              <input type="number" step="0.01" class="form-control form-control-lg" name="preco_venda"
+                     placeholder="Ex: 49.90">
+            </div>
+
+            <!-- 💳 Parcelamento -->
+            <div class="col-6 col-md-3">
+              <label class="form-label">Parcelamento</label>
+              <select id="parcelasNovo" name="parcelas_sem_juros" class="form-select form-select-lg">
+                {% for i in range(1, 13) %}
+                  <option value="{{ i }}">{{ i }}x</option>
+                {% endfor %}
+              </select>
+              <small id="textoParcelamentoNovo" class="text-muted d-block mt-1">
+                💳 À vista
+              </small>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label">Estoque Atual</label>
+              <input type="number" class="form-control form-control-lg" name="estoque_atual"
+                     placeholder="Ex: 12">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer py-3">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" form="formProdutoNovo" class="btn btn-primary px-4">
+          <i class="bx bx-save"></i> Salvar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- 🧾 MODAL 2 — EDITAR PRODUTO -->
+<!-- ============================= -->
+<div class="modal fade" id="modalEditarProduto" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header text-white py-3 bg-warning">
+        <h5 class="modal-title fw-semibold">
+          <i class="bx bx-edit-alt me-1"></i> Editar Produto
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="px-4 pt-2 pb-1 bg-light border-bottom">
+        <small class="text-muted">Código interno: <strong id="lblCodigoInternoEditar">—</strong></small>
+      </div>
+
+      <div class="modal-body px-4 py-3">
+        <form id="formProdutoEditar" class="needs-validation" novalidate>
+
+          <!-- 🖼️ Captura de Imagem -->
+          <div class="text-center mb-4">
+            <label class="form-label fw-bold fs-6 mb-2 d-block">Foto do Produto</label>
+
+            <div class="d-flex justify-content-center gap-2 mb-2 flex-wrap">
+              <button type="button" id="btnAbrirCameraEditar" class="btn btn-outline-primary px-3">
+                <i class="bx bx-camera"></i> Tirar Foto
+              </button>
+              <button type="button" id="btnEscolherArquivoEditar" class="btn btn-outline-secondary px-3">
+                <i class="bx bx-upload"></i> Escolher Arquivo
+              </button>
+            </div>
+
+            <input type="file" id="foto_produto_editar" name="foto_produto"
+                   accept="image/*"
+                   style="opacity:0;width:1px;height:1px;position:absolute;z-index:-1;">
+
+            <div id="cameraContainerEditar" class="d-none mt-3">
+              <video id="videoPreviewEditar" autoplay playsinline class="rounded shadow-sm"
+                     style="width:100%;max-width:380px;"></video>
+              <div class="mt-2">
+                <button type="button" id="btnCapturarEditar" class="btn btn-success btn-sm me-2">📸 Capturar</button>
+                <button type="button" id="btnFecharCameraEditar" class="btn btn-danger btn-sm">❌ Fechar</button>
+              </div>
+            </div>
+
+            <img id="previewImagemEditar" src="" alt=""
+                 class="mt-3 img-thumbnail d-none shadow-sm"
+                 style="width:200px;height:200px;object-fit:cover;">
+          </div>
+
+          <!-- 🔤 Campos principais -->
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="nomeEditar" class="form-label">Nome</label>
+              <input type="text" id="nomeEditar" name="nome" class="form-control form-control-lg" required
+                     placeholder="Ex: Brinco argola dourada">
+            </div>
+
+            <div class="col-12">
+              <label for="descricaoEditar" class="form-label">Descrição</label>
+              <textarea id="descricaoEditar" name="descricao"
+                        class="form-control form-control-lg" rows="4" style="resize:none;"
+                        placeholder="Ex: Peça folheada a ouro 18k, antialérgica, tamanho médio, acabamento polido e detalhes em zircônia cúbica."></textarea>
+            </div>
+
+            <div class="col-12 col-md-8">
+              <label class="form-label">Código de Barras</label>
+              <div class="input-group">
+                <input type="text" id="codigo_barras_editar" name="codigo_barras"
+                       class="form-control form-control-lg"
+                       placeholder="Escaneie ou digite o código">
+                <button type="button" class="btn btn-outline-primary" id="btnScanEditar">
+                  <i class="bx bx-barcode-reader"></i>
+                </button>
+              </div>
+              <div id="readerEditar" style="width:280px;margin:auto;display:none;"></div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label">Categoria</label>
+              <select class="form-select form-select-lg" name="categoria">
+                <option>Brincos</option>
+                <option>Anéis</option>
+                <option>Pulseiras</option>
+                <option>Colares</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <label class="form-label">Fornecedor</label>
+              <select id="fornecedorEditar" name="fornecedor_id" class="form-select form-select-lg">
+                <option value="">Selecione...</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label">Preço Venda (R$)</label>
+              <input type="number" step="0.01" class="form-control form-control-lg" name="preco_venda"
+                     placeholder="Ex: 49.90">
+            </div>
+
+            <!-- 💳 Parcelamento -->
+            <div class="col-6 col-md-3">
+              <label class="form-label">Parcelamento</label>
+              <select id="parcelasEditar" name="parcelas_sem_juros" class="form-select form-select-lg">
+                {% for i in range(1, 13) %}
+                  <option value="{{ i }}">{{ i }}x</option>
+                {% endfor %}
+              </select>
+              <small id="textoParcelamentoEditar" class="text-muted d-block mt-1">
+                💳 À vista
+              </small>
+            </div>
+
+            <div class="col-6 col-md-3">
+              <label class="form-label">Estoque Atual</label>
+              <input type="number" class="form-control form-control-lg" name="estoque_atual"
+                     placeholder="Ex: 12">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer py-3">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" form="formProdutoEditar" class="btn btn-warning px-4">
+          <i class="bx bx-refresh"></i> Atualizar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🖼️ Modal – Gerenciar Galeria de Imagens -->
+<div class="modal fade" id="modalGaleria" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:12px;">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bx bx-images"></i> Galeria de Imagens do Produto
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <!-- 📷 Área das imagens -->
+        <div id="galeriaConteudo"
+             class="d-flex flex-wrap gap-2 mb-3 justify-content-start"
+             style="min-height:80px;">
+          <!-- preenchido via JS -->
+        </div>
+
+        <hr class="my-3">
+
+        <!-- 🖼️ Upload de novas imagens -->
+        <div class="w-100 text-center my-3">
+          <label class="form-label fw-semibold text-muted small mb-1">
+            Adicionar novas imagens
+          </label>
+
+          <!-- campo de upload -->
+          <!-- permite câmera no mobile -->
+          <input id="inputNovaImagem" 
+                type="file" 
+                class="form-control" 
+                accept="image/*" 
+                multiple>
+
+
+          <!-- botão de envio -->
+          <button id="btnEnviarImagem" class="btn btn-outline-primary mt-2">
+            <i class="bx bx-upload"></i> Enviar
+          </button>
+
+          <!-- destino opcional (mantém compatibilidade com backend) -->
+          <input type="hidden" id="galeriaDestinoId" value="">
+        </div>
+
+        <small class="text-muted d-block mt-2 text-center">
+          Dica: você pode enviar várias imagens de uma vez. As miniaturas aparecerão acima. 💎
+        </small>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= -->
+<!-- 📦 Scripts externos -->
+<!-- ============================= -->
+<script src="{{ url_for('static', path='vendor/libs/html5-qrcode/html5-qrcode.min.js') }}"></script>
+<script src="{{ url_for('static', path='vendor/js/bootstrap.js') }}"></script>
+<script src="{{ url_for('static', path='js/produtos.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends "layouts/base_sneat.html" %}
+{% block content %}
+
+<!-- 🎯 Painel Inicial -->
+<div class="text-center mb-4">
+  <img src="{{ url_for('static', path='img/logo.png') }}" alt="Logo Rafaela Giorgio" style="height:120px; margin-bottom:10px;" />
+  <h4 class="fw-bold mb-1 app-brand-text">
+    Bem-vinda, <span id="nomeUsuarioTitulo">Rafaela</span> 💎
+  </h4>
+  <p class="text-muted">
+    Aqui está o resumo do seu desempenho mais recente
+  </p>
+</div>
+
+<!-- 📊 Cards de Indicadores -->
+<div class="row g-3" id="kpis">
+  <div class="col-6 col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <i class="bx bx-cart-alt text-primary"></i>
+        <h6>Vendas</h6>
+        <h4 id="kpiVendas">—</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <i class="bx bx-user text-warning"></i>
+        <h6>Clientes</h6>
+        <h4 id="kpiClientes">—</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <i class="bx bx-gift text-success"></i>
+        <h6>Produtos</h6>
+        <h4 id="kpiProdutos">—</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <i class="bx bx-line-chart text-danger"></i>
+        <h6>Faturamento</h6>
+        <h4 id="kpiFaturamento">—</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4" />
+<p class="text-center text-muted small">
+  📈 Gráficos e relatórios serão exibidos aqui em breve.
+</p>
+
+{% endblock %}
+
+{% block scripts %}
+<!-- ====================== SCRIPTS ======================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const nome = localStorage.getItem("usuario_nome") || "Usuário";
+    const elNome = document.getElementById("nomeUsuarioTitulo");
+    if (elNome) elNome.textContent = nome;
+  });
+</script>
+
+<!-- ========================================================= -->
+<!-- 🌐 Verifica sessão + carrega empresa e indicadores -->
+<!-- ========================================================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      // 🔹 Verifica sessão (envia cookie JWT junto)
+      const resp = await fetch("/empresas/", { credentials: "include" });
+      if (resp.status === 401) {
+        alert("⚠️ Sessão expirada. Faça login novamente.");
+        window.location.href = "/login";
+        return;
+      }
+
+      const empresas = await resp.json();
+      const empresa = empresas[0];
+      if (empresa?.nome) {
+        const titulo = document.querySelector(".app-brand-text");
+        if (titulo) titulo.textContent = empresa.nome;
+      }
+
+      // 🔹 Carrega KPIs
+      const kpiRes = await fetch("/dashboard/kpis", { credentials: "include" });
+      if (kpiRes.status === 401) {
+        alert("⚠️ Sessão expirada. Faça login novamente.");
+        window.location.href = "/login";
+        return;
+      }
+
+      if (kpiRes.ok) {
+        const kpis = await kpiRes.json();
+        document.getElementById("kpiVendas").textContent = `R$ ${kpis.vendas || 0}`;
+        document.getElementById("kpiClientes").textContent = kpis.clientes || 0;
+        document.getElementById("kpiProdutos").textContent = kpis.produtos || 0;
+        document.getElementById("kpiFaturamento").textContent = `R$ ${kpis.faturamento || 0}`;
+      }
+    } catch (err) {
+      console.error("Erro ao carregar empresa/KPIs:", err);
+      alert("⚠️ Sessão expirada. Faça login novamente.");
+      window.location.href = "/login";
+    }
+  });
+</script>
+{% endblock %}

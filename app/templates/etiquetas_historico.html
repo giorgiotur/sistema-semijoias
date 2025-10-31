@@ -1,0 +1,136 @@
+<style>
+  /* ===========
+     MOBILE-FIRST
+  =========== */
+  @media (max-width: 767px) {
+    .tabela-desktop {
+      display: none !important;
+    }
+    .card-mobile {
+      display: block !important;
+    }
+  }
+
+  /* ===========
+     DESKTOP
+  =========== */
+  @media (min-width: 768px) {
+    .tabela-desktop {
+      display: block !important;
+    }
+    .card-mobile {
+      display: none !important;
+    }
+  }
+
+  .card-item {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 10px 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+  }
+
+  .card-item .info {
+    font-size: 0.9rem;
+    color: #555;
+  }
+
+  .card-item .label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .card-item .btn {
+    width: 100%;
+    border-radius: 8px;
+  }
+</style>
+
+<!-- ===================================================== -->
+<!-- 💻 LISTA (DESKTOP) -->
+<!-- ===================================================== -->
+<div class="table-responsive tabela-desktop">
+  <table class="table table-sm table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Arquivo</th>
+        <th>Data de Criação</th>
+        <th>Tipo</th>
+        <th class="text-center">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if arquivos %}
+        {% for arquivo in arquivos %}
+          <tr>
+            <td>{{ arquivo.nome }}</td>
+            <td>{{ arquivo.data_criacao }}</td>
+            <td>{{ arquivo.tipo }}</td>
+            <td class="text-center">
+              <a href="/etiquetas/{{ arquivo.nome }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                <i class="bx bx-show"></i> Abrir
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-muted py-4">
+            <i class="bx bx-info-circle"></i> Nenhum histórico de etiquetas encontrado.
+          </td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+
+<!-- ===================================================== -->
+<!-- 📱 LISTA (MOBILE) -->
+<!-- ===================================================== -->
+<div class="card-mobile">
+  {% if arquivos %}
+    {% for arquivo in arquivos %}
+      <div class="card-item">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="label">{{ arquivo.tipo }}</span>
+          <small class="text-muted">{{ arquivo.data_criacao }}</small>
+        </div>
+        <div class="info mb-2">
+          <span class="label">Arquivo:</span><br>
+          {{ arquivo.nome }}
+        </div>
+        <a href="/etiquetas/{{ arquivo.nome }}" target="_blank" class="btn btn-outline-primary btn-sm">
+          <i class="bx bx-show"></i> Abrir
+        </a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="text-center text-muted py-4">
+      <i class="bx bx-info-circle"></i> Nenhum histórico de etiquetas encontrado.
+    </div>
+  {% endif %}
+</div>
+
+<!-- ===================================================== -->
+<!-- 📄 Paginação (visível em ambos) -->
+<!-- ===================================================== -->
+{% if total_paginas > 1 %}
+  <nav aria-label="Navegação de páginas" class="mt-2">
+    <ul class="pagination justify-content-center pagination-sm mb-0">
+      {% if has_prev %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ prev_page }}">Anterior</a>
+        </li>
+      {% endif %}
+      <li class="page-item disabled">
+        <span class="page-link">Página {{ page }} de {{ total_paginas }}</span>
+      </li>
+      {% if has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ next_page }}">Próxima</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

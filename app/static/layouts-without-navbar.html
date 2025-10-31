@@ -1,0 +1,245 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  class="layout-menu-fixed layout-compact"
+  data-assets-path="/static/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Dashboard | Rafaela Giorgio 💎</title>
+
+    <!-- Boxicons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/libs/perfect-scrollbar/perfect-scrollbar.css') }}" />
+
+    <!-- Helpers + Config -->
+    <script src="{{ url_for('static', path='vendor/js/helpers.js') }}"></script>
+    <script src="{{ url_for('static', path='js/config.js') }}"></script>
+
+    <style>
+      :root {
+        --gold: #c49b63;
+        --gold-hover: #b78f55;
+      }
+
+      body {
+        font-family: "Public Sans", sans-serif;
+        background-color: #fdfdfd;
+      }
+
+      .app-brand-text {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      /* MENU LATERAL */
+      .layout-menu {
+        background: linear-gradient(180deg, #fffdf8 0%, #fff 100%);
+      }
+
+      .menu-item.active .menu-link {
+        background-color: rgba(196, 155, 99, 0.12);
+        border-radius: 8px;
+      }
+
+      .menu-link:hover {
+        background-color: rgba(196, 155, 99, 0.15);
+      }
+
+      .app-brand img {
+        height: 55px;
+        margin-right: 8px;
+      }
+
+      /* CARDS PERSONALIZADOS */
+      .card {
+        border: none;
+        border-radius: 12px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        color: #fff;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-gold {
+        background: linear-gradient(135deg, #c49b63, #a67c41);
+      }
+
+      .card-purple {
+        background: linear-gradient(135deg, #8e44ad, #6c3483);
+      }
+
+      .card-green {
+        background: linear-gradient(135deg, #27ae60, #1e8449);
+      }
+
+      .card-blue {
+        background: linear-gradient(135deg, #2980b9, #21618c);
+      }
+
+      .content-wrapper {
+        padding-top: 2rem;
+      }
+
+      footer {
+        margin-top: 3rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LAYOUT SEM NAVBAR -->
+    <div class="layout-wrapper layout-content">
+      <div class="layout-container">
+        <!-- MENU LATERAL -->
+        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+          <div class="app-brand demo px-3 py-2">
+            <a href="/" class="app-brand-link d-flex align-items-center">
+              <img src="{{ url_for('static', path='img/logo.png') }}" alt="Logo Rafaela Giorgio" />
+              <span class="app-brand-text ms-2">Rafaela Giorgio</span>
+            </a>
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+              <i class="bx bx-chevron-left d-block d-xl-none align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1 px-2">
+            <li class="menu-item active">
+              <a href="/" class="menu-link">
+                <i class="menu-icon bx bx-home"></i>
+                <div>Dashboard</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="/clientes" class="menu-link">
+                <i class="menu-icon bx bx-user"></i>
+                <div>Clientes</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="/produtos" class="menu-link">
+                <i class="menu-icon bx bx-gift"></i>
+                <div>Produtos</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="/vendas" class="menu-link">
+                <i class="menu-icon bx bx-cart"></i>
+                <div>Vendas</div>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <div class="layout-page">
+          <div class="content-wrapper">
+            <div class="container-xxl flex-grow-1 container-p-y">
+              <div class="text-center mb-4">
+                <img
+                  src="{{ url_for('static', path='img/logo.png') }}"
+                  alt="Logo"
+                  style="height: 120px; margin-bottom: 10px;"
+                />
+                <h4 class="fw-bold mb-1 app-brand-text">
+                  Bem-vinda, <span id="nomeUsuarioTitulo">Rafaela</span> 💎
+                </h4>
+                <p class="text-muted">Resumo do desempenho mais recente</p>
+              </div>
+
+              <!-- Cards -->
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <div class="card card-gold text-center">
+                    <div class="card-body">
+                      <i class="bx bx-cart-alt"></i>
+                      <h6>Vendas</h6>
+                      <h4>R$ 1.250</h4>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="card card-purple text-center">
+                    <div class="card-body">
+                      <i class="bx bx-user"></i>
+                      <h6>Clientes</h6>
+                      <h4>58</h4>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="card card-green text-center">
+                    <div class="card-body">
+                      <i class="bx bx-gift"></i>
+                      <h6>Produtos</h6>
+                      <h4>132</h4>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <div class="card card-blue text-center">
+                    <div class="card-body">
+                      <i class="bx bx-line-chart"></i>
+                      <h6>Faturamento</h6>
+                      <h4>R$ 12.430</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-4" />
+              <p class="text-center text-muted small">
+                📈 Gráficos e relatórios serão exibidos aqui em breve.
+              </p>
+            </div>
+
+            <footer class="content-footer footer bg-footer-theme text-center text-muted small py-3">
+              © 2025 Rafaela Giorgio Acessórios — Sistema SemiJoias 💎
+            </footer>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overlay -->
+      <div class="layout-overlay layout-menu-toggle"></div>
+    </div>
+
+    <!-- Core JS -->
+    <script src="{{ url_for('static', path='vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/menu.js') }}"></script>
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+
+    <!-- Script local -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nome = localStorage.getItem("usuario_nome") || "Usuário";
+        document.getElementById("nomeUsuarioTitulo").textContent = nome;
+      });
+    </script>
+  </body>
+</html>

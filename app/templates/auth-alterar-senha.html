@@ -1,0 +1,333 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  class="layout-wide customizer-hide"
+  data-assets-path="/static/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alterar Senha | Rafaela Giorgio Acessórios 💎</title>
+
+    <!-- Ícones e CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/fonts/iconify-icons.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/pages/page-auth.css') }}" />
+
+    <style>
+      :root {
+        --bs-primary: #c49b63 !important;
+        --bs-primary-rgb: 196, 155, 99;
+      }
+
+      body {
+        font-family: "Public Sans", sans-serif;
+        background-color: #fdfdfd;
+      }
+
+      .app-brand-text {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+        color: #c49b63;
+        font-size: 1.4rem;
+      }
+
+      .btn-primary {
+        background-color: #c49b63 !important;
+        border-color: #c49b63 !important;
+      }
+
+      .btn-primary:hover {
+        background-color: #b78f55 !important;
+        border-color: #b78f55 !important;
+      }
+
+      .text-danger {
+        color: #dc3545;
+        font-size: 0.85em;
+        display: none;
+      }
+
+      .senha-strength {
+        font-size: 0.9em;
+        font-weight: 500;
+        margin-top: 4px;
+      }
+
+      .senha-fraca {
+        color: #dc3545;
+      }
+
+      .senha-media {
+        color: #ffc107;
+      }
+
+      .senha-forte {
+        color: #28a745;
+      }
+
+      .input-group-text {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-xxl">
+      <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+          <div class="card px-sm-6 px-0">
+            <div class="card-body">
+              <!-- Logo -->
+              <div class="app-brand justify-content-center mb-4 text-center">
+                <a href="/" class="app-brand-link gap-2 d-flex flex-column align-items-center">
+                  <img
+                    src="{{ url_for('static', path='img/logo.png') }}"
+                    alt="Rafaela Giorgio Acessórios"
+                    style="height: 160px; margin-bottom: 1rem; object-fit: contain;"
+                  />
+                  <span class="app-brand-text demo fw-bold">Rafaela Giorgio</span>
+                  <small>Sistema de Vendas de Semi-Joias</small>
+                </a>
+              </div>
+
+              <h4 class="mb-1 text-center">🔑 Atualize sua senha</h4>
+              <p class="mb-4 text-center">
+                Por segurança, crie uma senha forte com letra maiúscula, número e caractere especial.
+              </p>
+
+              <!-- Formulário -->
+              <form id="formAlterarSenha" method="post" action="/usuarios/alterar-senha">
+                <!-- 🆕 Campo oculto de e-mail -->
+                <input type="hidden" id="email" name="email" />
+
+                <!-- Senha atual -->
+                <div class="mb-3 form-password-toggle">
+                  <label for="senha_atual" class="form-label">Senha atual</label>
+                  <div class="input-group input-group-merge">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="senha_atual"
+                      name="senha_atual"
+                      placeholder="Digite sua senha atual"
+                      required
+                    />
+                    <span class="input-group-text cursor-pointer toggle-password">
+                      <i class="bx bx-hide"></i>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Nova senha -->
+                <div class="mb-3 form-password-toggle">
+                  <label for="nova_senha" class="form-label">Nova senha</label>
+                  <div class="input-group input-group-merge">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="nova_senha"
+                      name="nova_senha"
+                      placeholder="Digite a nova senha"
+                      required
+                    />
+                    <span class="input-group-text cursor-pointer toggle-password">
+                      <i class="bx bx-hide"></i>
+                    </span>
+                  </div>
+                  <div id="erro_senha" class="text-danger"></div>
+                  <div id="senha_strength" class="senha-strength"></div>
+                </div>
+
+                <!-- Confirmar nova senha -->
+                <div class="mb-3 form-password-toggle">
+                  <label for="confirmar_senha" class="form-label">Confirmar nova senha</label>
+                  <div class="input-group input-group-merge">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="confirmar_senha"
+                      name="confirmar_senha"
+                      placeholder="Confirme a nova senha"
+                      required
+                    />
+                    <span class="input-group-text cursor-pointer toggle-password">
+                      <i class="bx bx-hide"></i>
+                    </span>
+                  </div>
+                  <div id="erro_confirmar" class="text-danger"></div>
+                </div>
+
+                <div class="mt-4">
+                  <button class="btn btn-primary d-grid w-100" type="submit">
+                    🔒 Alterar senha e acessar painel
+                  </button>
+                </div>
+              </form>
+
+              <p class="text-center mt-4 mb-0">
+                <a href="/login" class="text-decoration-none text-primary fw-semibold">
+                  Voltar para o login
+                </a>
+              </p>
+
+              <p class="text-center text-muted mt-3 mb-0">
+                © 2025 Rafaela Giorgio Acessórios — Sistema SemiJoias
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', path='vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/bootstrap.js') }}"></script>
+
+    <script>
+      // ============================================================
+      // ✨ UTILIDADES DE INTERFACE (com fade-in / fade-out)
+      // ============================================================
+      function showAlert(message, type = "success", duration = 4000) {
+        const oldAlert = document.getElementById("dynamicAlert");
+        if (oldAlert) oldAlert.remove();
+
+        const alert = document.createElement("div");
+        alert.id = "dynamicAlert";
+        alert.className = `alert alert-${type} text-center position-fixed top-0 start-50 translate-middle-x shadow`;
+        alert.style.zIndex = "9999";
+        alert.style.width = "90%";
+        alert.style.maxWidth = "420px";
+        alert.style.marginTop = "20px";
+        alert.style.opacity = "0";
+        alert.style.transition = "opacity 0.4s ease";
+        alert.textContent = message;
+        document.body.appendChild(alert);
+
+        setTimeout(() => (alert.style.opacity = "1"), 50);
+        setTimeout(() => {
+          alert.style.opacity = "0";
+          setTimeout(() => alert.remove(), 400);
+        }, duration);
+      }
+
+      function toggleLoading(btn, state = true, text = "Alterando...") {
+        if (!btn) return;
+        if (state) {
+          btn.disabled = true;
+          btn.innerHTML = `
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>${text}
+          `;
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = "🔒 Alterar senha e acessar painel";
+        }
+      }
+
+      // 👁 Alternar visibilidade das senhas
+      document.querySelectorAll(".toggle-password").forEach((el) => {
+        el.addEventListener("click", function () {
+          const input = this.parentElement.querySelector("input");
+          const icon = this.querySelector("i");
+          if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bx-hide");
+            icon.classList.add("bx-show");
+          } else {
+            input.type = "password";
+            icon.classList.remove("bx-show");
+            icon.classList.add("bx-hide");
+          }
+        });
+      });
+
+      // 🧠 Preenche e-mail automaticamente do localStorage (salvo no login)
+      const emailHidden = document.getElementById("email");
+      const savedEmail = localStorage.getItem("usuario_email");
+      if (savedEmail) emailHidden.value = savedEmail;
+
+      // 🧠 Força da senha em tempo real
+      const senhaInput = document.getElementById("nova_senha");
+      const indicador = document.getElementById("senha_strength");
+      senhaInput.addEventListener("input", () => {
+        const senha = senhaInput.value;
+        let forca = 0;
+        if (senha.length >= 8) forca++;
+        if (/[A-Z]/.test(senha)) forca++;
+        if (/[0-9]/.test(senha)) forca++;
+        if (/[^A-Za-z0-9]/.test(senha)) forca++;
+        if (forca === 0) {
+          indicador.textContent = "";
+        } else if (forca <= 2) {
+          indicador.textContent = "⚠️ Senha muito fraca";
+          indicador.className = "senha-strength senha-fraca";
+        } else if (forca === 3) {
+          indicador.textContent = "🟡 Senha média";
+          indicador.className = "senha-strength senha-media";
+        } else {
+          indicador.textContent = "✅ Senha forte";
+          indicador.className = "senha-strength senha-forte";
+        }
+      });
+
+      // ============================================================
+      // 📨 ENVIO DO FORMULÁRIO
+      // ============================================================
+      document.getElementById("formAlterarSenha").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector("button[type='submit']");
+        toggleLoading(btn, true);
+
+        const email = document.getElementById("email").value.trim();
+        const senhaAtual = document.getElementById("senha_atual").value.trim();
+        const novaSenha = document.getElementById("nova_senha").value.trim();
+        const confirmarSenha = document.getElementById("confirmar_senha").value.trim();
+
+        const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+        if (!regex.test(novaSenha)) {
+          showAlert("A senha deve ter pelo menos 8 caracteres, uma letra maiúscula, um número e um caractere especial.", "danger");
+          toggleLoading(btn, false);
+          return;
+        }
+
+        if (novaSenha !== confirmarSenha) {
+          showAlert("As senhas não coincidem.", "warning");
+          toggleLoading(btn, false);
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("email", email);
+        formData.append("senha_atual", senhaAtual);
+        formData.append("nova_senha", novaSenha);
+        formData.append("confirmar_senha", confirmarSenha);
+
+        try {
+          const resp = await fetch("/usuarios/alterar-senha", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await resp.json();
+          if (resp.ok) {
+            showAlert("✅ " + data.message, "success", 3000);
+            setTimeout(() => {
+              localStorage.removeItem("precisa_trocar_senha");
+              window.location.href = "/login";
+            }, 2500);
+          } else {
+            showAlert("❌ " + (data.detail || "Erro ao alterar senha."), "danger");
+          }
+        } catch (err) {
+          console.error(err);
+          showAlert("⚠️ Falha na comunicação com o servidor.", "warning");
+        } finally {
+          toggleLoading(btn, false);
+        }
+      });
+    </script>
+  </body>
+</html>

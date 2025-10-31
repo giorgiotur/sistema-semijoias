@@ -1,0 +1,257 @@
+{% extends "layouts/base_sneat.html" %}
+{% block content %}
+
+<style>
+  :root {
+    --violeta: #6f42c1;
+    --dourado: #c49b63;
+  }
+
+  body {
+    background-color: #f8f9fc;
+  }
+
+  /* ===========================
+     💼 Card do Fornecedor
+  ============================ */
+  .fornecedor-card {
+    background-color: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .fornecedor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+  }
+
+  /* 🎨 Fundo alternado no mobile para diferenciar fornecedores */
+  @media (max-width: 768px) {
+    .fornecedor-card:nth-child(odd) {
+      background-color: #fbf8ff; /* lilás claro */
+    }
+    .fornecedor-card:nth-child(even) {
+      background-color: #fffaf3; /* bege claro */
+    }
+  }
+
+  /* Cabeçalho e informações */
+  .fornecedor-header {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #3b3363;
+  }
+
+  .fornecedor-info small {
+    display: flex;
+    align-items: center;
+    color: #555;
+    margin: 3px 0;
+  }
+
+  .fornecedor-info i {
+    color: var(--violeta);
+    font-size: 1rem;
+    margin-right: 6px;
+  }
+
+  /* Status e botões */
+  .badge-status {
+    font-size: 0.75rem;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-weight: 500;
+  }
+
+  .badge-status.bg-success {
+    background-color: #38b000 !important;
+  }
+
+  .badge-status.bg-danger {
+    background-color: #e63946 !important;
+  }
+
+  .btn-acao {
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-acao i {
+    font-size: 18px;
+  }
+
+  /* ===========================
+     ➕ Botão Flutuante
+  ============================ */
+  .btn-fab {
+    position: fixed;
+    bottom: 75px;
+    right: 20px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--violeta);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 6px 16px rgba(111, 66, 193, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1050;
+  }
+
+  .btn-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 22px rgba(111, 66, 193, 0.5);
+  }
+
+  @media (max-width: 576px) {
+    .btn-fab {
+      width: 58px;
+      height: 58px;
+      font-size: 26px;
+      bottom: 70px;
+    }
+  }
+</style>
+
+<!-- 📋 Cabeçalho -->
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <div>
+    <h5 class="fw-bold mb-1 text-violet"><i class="bx bx-store text-primary"></i> Fornecedores</h5>
+    <p class="text-muted mb-0 small">Gerencie seus parceiros e comissões de forma prática.</p>
+  </div>
+</div>
+
+<!-- 🔍 Busca -->
+<div class="card mb-3 shadow-sm border-0">
+  <div class="card-body py-2 px-3">
+    <div class="input-group input-group-sm">
+      <span class="input-group-text"><i class="bx bx-search"></i></span>
+      <input type="text" id="buscaFornecedor" class="form-control" placeholder="Buscar fornecedor..." />
+    </div>
+  </div>
+</div>
+
+<!-- 📊 Lista de Fornecedores -->
+<div id="tabelaFornecedores" class="mt-1"></div>
+
+<!-- 🪄 Modal Fornecedor -->
+<div class="modal fade" id="modalFornecedor" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down">
+    <div class="modal-content border-0 shadow-sm">
+      <div class="modal-header bg-primary text-white py-2">
+        <h6 class="modal-title"><i class="bx bx-user-plus"></i> Fornecedor</h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body px-3 py-2">
+        <form id="formFornecedor" autocomplete="off">
+          <div class="mb-2">
+            <label class="form-label mb-1">Nome Fantasia</label>
+            <input type="text" class="form-control form-control-sm" id="nome_fantasia" required />
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1">CNPJ / CPF</label>
+            <input type="text" class="form-control form-control-sm" id="documento" required />
+          </div>
+
+          <div class="row g-2 mb-2">
+            <div class="col-6">
+              <label class="form-label mb-1">Telefone</label>
+              <input type="text" class="form-control form-control-sm" id="telefone" placeholder="(99) 99999-9999" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label mb-1">E-mail</label>
+              <input type="email" class="form-control form-control-sm" id="email" placeholder="email@fornecedor.com" required />
+            </div>
+          </div>
+
+          <hr class="my-3" />
+
+          <h6 class="fw-bold mb-2 text-primary small"><i class="bx bx-target-lock"></i> Faixas de Comissão</h6>
+
+          <!-- Faixa 1 -->
+          <div class="row g-2 align-items-center mb-2">
+            <div class="col-12">
+              <small class="text-muted"><i class="bx bx-line-chart text-primary"></i> Faixa 1</small>
+            </div>
+            <div class="col-6">
+              <input type="number" class="form-control form-control-sm" id="faixa1_valor" placeholder="Até R$" min="0" step="any" />
+            </div>
+            <div class="col-6">
+              <div class="input-group input-group-sm">
+                <input type="number" class="form-control form-control-sm" id="faixa1_percentual" placeholder="%" min="0" max="100" step="any" />
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faixa 2 -->
+          <div class="row g-2 align-items-center mb-2">
+            <div class="col-12">
+              <small class="text-muted"><i class="bx bx-line-chart text-warning"></i> Faixa 2</small>
+            </div>
+            <div class="col-6">
+              <input type="number" class="form-control form-control-sm" id="faixa2_valor" placeholder="Até R$" min="0" step="any" />
+            </div>
+            <div class="col-6">
+              <div class="input-group input-group-sm">
+                <input type="number" class="form-control form-control-sm" id="faixa2_percentual" placeholder="%" min="0" max="100" step="any" />
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Faixa 3 -->
+          <div class="row g-2 align-items-center mb-3">
+            <div class="col-12">
+              <small class="text-muted"><i class="bx bx-line-chart text-success"></i> Faixa 3 (acima da faixa 2)</small>
+            </div>
+            <div class="col-6 offset-6">
+              <div class="input-group input-group-sm">
+                <input type="number" class="form-control form-control-sm" id="faixa3_percentual" placeholder="%" min="0" max="100" step="any" />
+                <span class="input-group-text">%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label mb-1">Observações</label>
+            <textarea class="form-control form-control-sm" id="observacoes" rows="2" placeholder="Anotações..."></textarea>
+          </div>
+
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" id="ativo" checked />
+            <label class="form-check-label small" for="ativo">Ativo</label>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer py-2">
+        <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" form="formFornecedor" class="btn btn-primary btn-sm">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 🔘 Botão Flutuante -->
+<button class="btn-fab" data-bs-toggle="modal" data-bs-target="#modalFornecedor">
+  <i class="bx bx-plus"></i>
+</button>
+
+<!-- 📂 JS -->
+<script src="{{ url_for('static', path='js/fornecedores.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catálogo | Rafaela Giorgio Acessórios 💎</title>
+
+<!-- 🎠 Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<!-- 💎 Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+
+<style>
+:root {
+  --violeta: #6f42c1;
+  --dourado: #c49b63;
+  --cinza-claro: #f8f8f8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Poppins",sans-serif;background-color:var(--cinza-claro);color:#333}
+
+/* ===========================
+   💎 CABEÇALHO MODERNO
+=========================== */
+header{
+  background:#fff;
+  padding:18px 16px 10px;
+  border-bottom:1px solid #eee;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+header .logo{height:70px;margin-bottom:6px;border-radius:10px;}
+header .nome-loja{
+  font-weight:700;
+  font-size:20px;
+  color:var(--violeta);
+  text-align:center;
+  letter-spacing:0.4px;
+  margin-bottom:6px;
+}
+header .icones{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  font-size:22px;
+  color:var(--violeta);
+}
+
+/* 🔍 Busca */
+.busca{padding:12px 16px}
+.busca input{width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+.busca-wrapper{display:flex;gap:8px;align-items:center}
+#btnScan{background:var(--violeta);color:#fff;border:none;border-radius:8px;padding:8px 12px;font-size:16px;cursor:pointer;transition:all .3s ease}
+#btnScan:hover{background:#58339c}
+
+/* Cards */
+.produtos{display:flex;flex-direction:column;gap:16px;padding:10px 14px 80px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:.2s}
+.card:hover{transform:scale(1.01)}
+
+/* Swiper */
+.swiper{width:100%;height:240px;border-radius:10px;overflow:hidden}
+.swiper-slide img{width:100%;height:240px;object-fit:cover}
+.swiper-pagination-bullet{background:var(--violeta);opacity:.4}
+.swiper-pagination-bullet-active{opacity:1;background:var(--dourado)}
+
+/* Descrição */
+.descricao{padding:12px 14px}
+.descricao h3{font-size:16px;color:var(--violeta);margin-bottom:6px}
+.descricao p{font-size:13px;color:#555;margin-bottom:8px}
+
+/* 💰 Preço e Parcelamento */
+.descricao .preco{
+  font-weight:700;
+  color:var(--dourado);
+  font-size:20px;
+  margin-bottom:4px;
+  text-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+.descricao .parcelamento{
+  font-size:13px;
+  color:#444;
+  margin-bottom:8px;
+  font-weight:500;
+}
+
+.descricao .codigos{font-size:12px;color:#777;line-height:1.4;margin-bottom:8px}
+.descricao .estoque{font-size:12px;color:green;margin-bottom:10px}
+
+/* Botões */
+.botoes{display:flex;flex-direction:column;gap:8px}
+.botoes button{width:100%;border:none;border-radius:8px;padding:10px 0;font-size:14px;cursor:pointer;transition:all .3s ease}
+.btn-comprar{background:var(--violeta);color:white}
+.btn-comprar:hover{background:#58339c}
+.btn-detalhes{background:var(--dourado);color:white;font-weight:500}
+.btn-detalhes:hover{background:#b48a55}
+
+/* Copiar código */
+.btn-copy{background:transparent;border:none;cursor:pointer;font-size:13px;color:var(--violeta);margin-left:4px;transition:transform .2s ease}
+.btn-copy:hover{transform:scale(1.2);color:var(--dourado)}
+
+/* WhatsApp */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:white;
+  border-radius:50%;
+  width:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+  text-decoration:none;
+  z-index:1000;
+  transition:all .3s ease;
+}
+.whatsapp:hover{transform:scale(1.1);}
+
+/* Banner */
+.banner{
+  background:linear-gradient(90deg,#c49b63,#e2b873);
+  color:#fff;
+  text-align:center;
+  padding:10px 12px;
+  font-weight:500;
+  font-size:16px;
+  letter-spacing:0.3px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   💜 Rodapé moderno
+=========================== */
+footer{
+  background:var(--violeta);
+  color:#fff;
+  text-align:center;
+  padding:20px 12px;
+  font-size:13px;
+  margin-top:40px;
+}
+footer .social{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin-bottom:10px;
+}
+footer .social a{
+  color:#fff;
+  font-size:20px;
+  text-decoration:none;
+  transition:0.3s;
+}
+footer .social a:hover{color:var(--dourado);}
+footer p{margin:0;font-size:13px;opacity:0.9;}
+footer span{color:var(--dourado);font-weight:600;}
+
+#scannerErro{display:none;font-size:14px;color:red;margin-top:10px;text-align:center}
+
+/* Desktop */
+@media(min-width:768px){
+  .produtos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:20px 40px 100px}
+  .swiper{height:220px}
+  .descricao h3{font-size:17px}
+  .botoes{flex-direction:row;gap:10px}
+  .botoes button{flex:1}
+}
+@media(min-width:1200px){.produtos{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+
+<body>
+<header>
+  <img src="/static/img/logo.png" alt="Logo" class="logo">
+  <div class="nome-loja">Rafaela Giorgio Acessórios 💎</div>
+  <div class="icones"><i>🔍</i><i>🛒</i></div>
+</header>
+
+<div class="banner">✨ A elegância que transforma o seu visual — conheça nossas semijoias exclusivas! ✨</div>
+
+<div class="busca">
+  <div class="busca-wrapper">
+    <input id="campoBusca" type="text" placeholder="Buscar produto por nome ou código...">
+    <button id="btnScan" title="Ler código de barras">📷</button>
+  </div>
+</div>
+
+<section class="produtos">
+  <div class="card">
+    <div class="swiper produto-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="https://via.placeholder.com/400x300?text=Brinco+1"></div>
+        <div class="swiper-slide"><img src="https://via.placeholder.com/400x300?text=Brinco+2"></div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+    <div class="descricao">
+      <h3>Brinco Dourado Folheado 18k</h3>
+      <p>Peça delicada com zircônias, antialérgica e acabamento premium.</p>
+      <div class="preco">R$ 79,90</div>
+      <div class="parcelamento">em até 3x de R$ 26,63 s/ juros 💳</div>
+      <div class="codigos">
+        Cód. Interno: #00058 
+        <button class="btn-copy" data-codigo="#00058">📋</button><br>
+        EAN-13: 7891234567890 
+        <button class="btn-copy" data-codigo="7891234567890">📋</button>
+      </div>
+      <div class="estoque">Em estoque: 12 unidades</div>
+      <div class="botoes">
+        <button class="btn-comprar">🛒 Comprar agora</button>
+        <button class="btn-detalhes" data-bs-toggle="modal" data-bs-target="#modalDetalhes1">🔍 Ver detalhes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 💬 WhatsApp flutuante -->
+<a href="https://wa.me/5511999999999" class="whatsapp" target="_blank" title="Fale conosco no WhatsApp">💬</a>
+
+<!-- 🔍 Modal Detalhes -->
+<div class="modal fade" id="modalDetalhes1" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:12px;">
+      <div class="modal-header">
+        <h5 class="modal-title">Brinco Dourado Folheado 18k</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="swiper modal-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="https://via.placeholder.com/800x500?text=Brinco+1"></div>
+            <div class="swiper-slide"><img src="https://via.placeholder.com/800x500?text=Brinco+2"></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+        <div style="padding:16px;">
+          <p>Descrição completa: peça delicada com banho 18k, zircônias de brilho intenso e fecho de segurança.</p>
+          <div style="color:#c49b63;font-weight:700;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,0.1);">
+            R$ 79,90
+          </div>
+          <div style="font-size:13px;color:#444;font-weight:500;margin-bottom:8px;">
+            em até 3x de R$ 26,63 s/ juros 💳
+          </div>
+          <p>Cód. Interno #00058 | EAN 7891234567890</p>
+          <div style="color:green;">Em estoque: 12 unidades</div>
+          <button style="width:100%;background:#6f42c1;color:white;border:none;border-radius:8px;padding:10px 0;margin-top:8px;">🛒 Comprar agora</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 📷 Modal Scanner -->
+<div id="scannerModal" class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:12px;">
+      <div class="modal-header">
+        <h5 class="modal-title">📸 Ler Código de Barras</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="reader" style="width:100%;"></div>
+        <div id="scannerErro">📷 Não foi possível acessar a câmera.<br>Verifique as permissões do navegador.</div>
+        <p style="font-size:13px;color:#777;margin-top:8px;">Aponte a câmera para o código de barras da peça.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 💜 Rodapé -->
+<footer>
+  <div class="social">
+    <a href="#" title="Instagram">📸</a>
+    <a href="#" title="Facebook">📘</a>
+    <a href="#" title="WhatsApp">💬</a>
+  </div>
+  <p>© 2025 <span>Rafaela Giorgio Acessórios</span> — Todos os direitos reservados.</p>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+document.querySelectorAll(".produto-swiper").forEach(el=>{
+  new Swiper(el,{loop:true,pagination:{el:el.querySelector(".swiper-pagination"),clickable:true},autoplay:{delay:3000}});
+});
+document.querySelectorAll(".modal-swiper").forEach(el=>{
+  new Swiper(el,{loop:true,pagination:{el:el.querySelector(".swiper-pagination"),clickable:true}});
+});
+
+document.querySelectorAll(".btn-copy").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const codigo=btn.getAttribute("data-codigo");
+    navigator.clipboard.writeText(codigo).then(()=>{
+      const tooltip=document.createElement("span");
+      tooltip.textContent="✅ Copiado!";
+      tooltip.style.position="absolute";
+      tooltip.style.background="#333";
+      tooltip.style.color="#fff";
+      tooltip.style.fontSize="12px";
+      tooltip.style.padding="2px 6px";
+      tooltip.style.borderRadius="4px";
+      tooltip.style.transform="translateY(-20px)";
+      tooltip.style.zIndex="1000";
+      btn.parentElement.appendChild(tooltip);
+      setTimeout(()=>tooltip.remove(),1200);
+    });
+  });
+});
+
+const modalScanner=new bootstrap.Modal(document.getElementById("scannerModal"));
+const campoBusca=document.getElementById("campoBusca");
+const btnScan=document.getElementById("btnScan");
+const erroEl=document.getElementById("scannerErro");
+let html5QrCode=null;
+
+btnScan.addEventListener("click",()=>{
+  modalScanner.show();
+  erroEl.style.display="none";
+  setTimeout(()=>{
+    if(!html5QrCode){html5QrCode=new Html5Qrcode("reader");}
+    const config={fps:10,qrbox:{width:250,height:100}};
+    html5QrCode.start(
+      {facingMode:"environment"},
+      config,
+      (decodedText)=>{
+        campoBusca.value=decodedText;
+        html5QrCode.stop().then(()=>modalScanner.hide());
+      },
+      ()=>{}
+    ).catch(err=>{
+      console.error("Erro câmera:",err);
+      erroEl.style.display="block";
+    });
+  },400);
+});
+
+document.getElementById("scannerModal").addEventListener("hidden.bs.modal",async()=>{
+  try{
+    if(html5QrCode){
+      await html5QrCode.stop();
+      await html5QrCode.clear();
+    }
+  }catch(err){console.warn("Câmera já parada:",err);}
+  document.getElementById("reader").innerHTML="";
+});
+</script>
+</body>
+</html>

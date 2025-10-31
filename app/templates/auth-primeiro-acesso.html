@@ -1,0 +1,251 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  class="layout-wide customizer-hide"
+  data-assets-path="/static/"
+  data-template="vertical-menu-template-free"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0"
+    />
+    <title>Primeiro Acesso | Rafaela Giorgio Acessórios 💎</title>
+    <meta name="description" content="Cadastro inicial - Sistema de Vendas Rafaela Giorgio Acessórios" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='img/favicon/favicon.ico') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/pages/page-auth.css') }}" />
+
+    <script src="{{ url_for('static', path='vendor/js/helpers.js') }}"></script>
+    <script src="{{ url_for('static', path='js/config.js') }}"></script>
+
+    <style>
+      :root {
+        --bs-primary: #c49b63 !important;
+        --bs-primary-rgb: 196, 155, 99;
+      }
+
+      body {
+        font-family: "Public Sans", sans-serif;
+        background-color: #fdfdfd;
+      }
+
+      h1, h2, h3, h4, h5, .app-brand-text {
+        font-family: "Playfair Display", serif;
+      }
+
+      .app-brand-text {
+        font-weight: 600;
+        color: #c49b63;
+        font-size: 1.4rem;
+      }
+
+      .btn-primary {
+        background-color: #c49b63 !important;
+        border-color: #c49b63 !important;
+      }
+
+      .btn-primary:hover {
+        background-color: #b78f55 !important;
+        border-color: #b78f55 !important;
+      }
+
+      .form-label {
+        font-weight: 500;
+      }
+
+      @media (max-width: 768px) {
+        .authentication-wrapper {
+          padding: 1.2rem !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-xxl">
+      <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+          <div class="card px-sm-6 px-0">
+            <div class="card-body">
+              <!-- Logo -->
+              <div class="app-brand justify-content-center mb-4 text-center">
+                <img
+                  src="{{ url_for('static', path='img/logo.png') }}"
+                  alt="Rafaela Giorgio Acessórios"
+                  style="height: 150px; margin-bottom: 1rem; object-fit: contain;"
+                />
+                <span class="app-brand-text">Rafaela Giorgio</span><br />
+                <small>Sistema de Vendas de Semi-Joias</small>
+              </div>
+
+              <h4 class="mb-1 text-center">Primeiro Acesso 💎</h4>
+              <p class="text-center mb-4">
+                Cadastre a empresa principal para iniciar o sistema.
+              </p>
+
+              <!-- 🔐 Formulário -->
+              <form id="formEmpresa" class="mb-4">
+                <div id="alertBox" class="alert alert-danger d-none text-center" role="alert"></div>
+                <div id="successBox" class="alert alert-success d-none text-center" role="alert"></div>
+
+                <div class="mb-3">
+                  <label for="tipo_pessoa" class="form-label">Tipo de Pessoa</label>
+                  <select class="form-select" id="tipo_pessoa" required>
+                    <option value="">Selecione</option>
+                    <option value="juridica">Jurídica</option>
+                    <option value="fisica">Física</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="nome" class="form-label">Nome / Razão Social</label>
+                  <input type="text" id="nome" class="form-control" placeholder="Digite o nome da empresa" required />
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="cpf" class="form-label">CPF</label>
+                    <input type="text" id="cpf" class="form-control" placeholder="Opcional para pessoa física" />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="cnpj" class="form-label">CNPJ</label>
+                    <input type="text" id="cnpj" class="form-control" placeholder="Opcional para pessoa jurídica" />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="email" class="form-label">E-mail</label>
+                  <input type="email" id="email" class="form-control" placeholder="E-mail principal" required />
+                </div>
+
+                <div class="mb-3">
+                  <label for="telefone" class="form-label">Telefone</label>
+                  <input type="text" id="telefone" class="form-control" placeholder="(00) 00000-0000" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="cep" class="form-label">CEP</label>
+                  <input type="text" id="cep" class="form-control" placeholder="00000-000" />
+                </div>
+
+                <div class="mb-3">
+                  <label for="logradouro" class="form-label">Endereço</label>
+                  <input type="text" id="logradouro" class="form-control" placeholder="Rua / Avenida" />
+                </div>
+
+                <div class="row">
+                  <div class="col-md-4 mb-3">
+                    <label for="numero" class="form-label">Número</label>
+                    <input type="text" id="numero" class="form-control" />
+                  </div>
+                  <div class="col-md-8 mb-3">
+                    <label for="bairro" class="form-label">Bairro</label>
+                    <input type="text" id="bairro" class="form-control" />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-8 mb-3">
+                    <label for="municipio" class="form-label">Município</label>
+                    <input type="text" id="municipio" class="form-control" />
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label for="uf" class="form-label">UF</label>
+                    <input type="text" id="uf" maxlength="2" class="form-control text-uppercase" />
+                  </div>
+                </div>
+
+                <div class="mt-4">
+                  <button type="submit" class="btn btn-primary d-grid w-100">
+                    Criar empresa e acessar sistema
+                  </button>
+                </div>
+              </form>
+
+              <p class="text-center mb-0">
+                <a href="/login" class="text-primary fw-semibold">Voltar ao login</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', path='vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/menu.js') }}"></script>
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+
+    <script>
+      const form = document.getElementById("formEmpresa");
+      const alertBox = document.getElementById("alertBox");
+      const successBox = document.getElementById("successBox");
+
+      function showError(msg) {
+        alertBox.textContent = msg;
+        alertBox.classList.remove("d-none");
+        successBox.classList.add("d-none");
+      }
+
+      function showSuccess(msg) {
+        successBox.textContent = msg;
+        successBox.classList.remove("d-none");
+        alertBox.classList.add("d-none");
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const payload = {
+          tipo_pessoa: document.getElementById("tipo_pessoa").value,
+          nome: document.getElementById("nome").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          telefone: document.getElementById("telefone").value.trim(),
+          cpf: document.getElementById("cpf").value.trim(),
+          cnpj: document.getElementById("cnpj").value.trim(),
+          cep: document.getElementById("cep").value.trim(),
+          logradouro: document.getElementById("logradouro").value.trim(),
+          numero: document.getElementById("numero").value.trim(),
+          bairro: document.getElementById("bairro").value.trim(),
+          municipio: document.getElementById("municipio").value.trim(),
+          uf: document.getElementById("uf").value.trim()
+        };
+
+        try {
+          const resp = await fetch("/empresas/inicial", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (resp.status === 201) {
+            showSuccess("✅ Empresa criada com sucesso! Login: " + payload.email + " | Senha padrão: 123456");
+            setTimeout(() => { window.location.href = "/login"; }, 3000);
+          } else {
+            const data = await resp.json();
+            showError(data.detail || "Erro ao criar empresa.");
+          }
+        } catch (e) {
+          showError("Erro de conexão com o servidor.");
+        }
+      });
+    </script>
+  </body>
+</html>

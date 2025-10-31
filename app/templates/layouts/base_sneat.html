@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR" class="layout-menu-fixed" data-assets-path="/static/" data-template="vertical-menu-template-free">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Painel | Rafaela Giorgio Acessórios 💎</title>
+
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+
+    <!-- Sneat Core CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='css/demo.css') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+    <style>
+      :root { --gold:#c49b63; --gold-hover:#b78f55; }
+      body { font-family:"Public Sans",sans-serif; background:#fdfdfd; }
+
+      .app-brand-text { font-family:"Playfair Display",serif; font-weight:600; color:var(--gold); }
+
+      .navbar { background:#fff !important; border-bottom:1px solid #eee; }
+      .navbar h5 { color:var(--gold); font-family:"Playfair Display",serif; font-weight:600; }
+
+      /* 🔹 Correção global do botão Sair para todas as páginas */
+      #logoutBtn {
+        font-weight: 500;
+        border-color: var(--gold);
+        color: var(--gold);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: all 0.2s ease-in-out;
+      }
+      #logoutBtn:hover {
+        background-color: var(--gold);
+        color: #fff;
+        border-color: var(--gold);
+      }
+      #logoutBtn i {
+        font-size: 1rem;
+      }
+      /* 🔸 Em telas pequenas: botão compacto */
+      @media (max-width: 768px) {
+        #logoutBtn span { display: none; }
+        #logoutBtn { padding: 4px 8px; }
+      }
+
+      .layout-menu { background:linear-gradient(180deg,#fffdf8 0%,#fff 100%); }
+      .menu-item.active .menu-link { background-color:rgba(196,155,99,.12); border-radius:8px; }
+      .menu-link:hover { background-color:rgba(196,155,99,.15); }
+      .app-brand img { height:55px; margin-right:8px; }
+
+      .card { border:none; border-radius:12px; transition:transform .2s ease, box-shadow .2s ease; }
+      .card:hover { transform:translateY(-3px); box-shadow:0 4px 8px rgba(0,0,0,.05); }
+      .card-body { padding:1rem .75rem; }
+      .card i { font-size:1.9rem; }
+      .card h6 { color:#6c757d; }
+      .card h4 { font-family:"Playfair Display",serif; color:var(--gold-hover); }
+
+      /* ========= MOBILE MENU ========= */
+      @media (max-width: 991px) {
+        #layout-menu {
+          position: fixed !important;
+          top: 0 !important;
+          left: -280px !important;
+          width: 260px !important;
+          height: 100vh !important;
+          background: #fff !important;
+          overflow-y: auto !important;
+          z-index: 2000 !important;
+          transform: none !important;
+          transition: left .25s ease-in-out !important;
+        }
+        body.menu-open #layout-menu {
+          left: 0 !important;
+          box-shadow: 2px 0 18px rgba(0,0,0,.18) !important;
+        }
+        #menuToggle {
+          font-size: 1.8rem;
+          color: var(--gold);
+          cursor: pointer;
+          margin-right: 8px;
+          z-index: 2100;
+        }
+        .menu-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(0,0,0,.35);
+          z-index: 1990;
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity .2s ease, visibility .2s ease;
+          pointer-events: none;
+        }
+        body.menu-open .menu-overlay {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+        }
+        body.menu-open { overflow: hidden !important; }
+      }
+
+      /* ==== MELHORIAS DE RESPONSIVIDADE PARA TABELAS (MOBILE) ==== */
+      @media (max-width: 768px) {
+        #tabelaClientes thead {
+          display: none;
+        }
+        #tabelaClientes, 
+        #tabelaClientes tbody, 
+        #tabelaClientes tr, 
+        #tabelaClientes td {
+          display: block;
+          width: 100%;
+        }
+        #tabelaClientes tr {
+          margin-bottom: 1rem;
+          border: 1px solid #eee;
+          border-radius: 8px;
+          padding: 10px;
+          background: #fffdf8;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        #tabelaClientes td {
+          text-align: left;
+          padding: 6px 8px;
+          border: none;
+          position: relative;
+          font-size: 0.9rem;
+        }
+        #tabelaClientes td::before {
+          content: attr(data-label);
+          font-weight: 600;
+          color: var(--gold-hover);
+          display: block;
+          margin-bottom: 3px;
+          font-size: 0.85rem;
+        }
+        #tabelaClientes td:last-child {
+          text-align: center;
+          margin-top: 6px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout-wrapper layout-content-navbar">
+      <div class="layout-container">
+
+        <!-- ===================================================== -->
+        <!-- 🌟 MENU LATERAL PRINCIPAL -->
+        <!-- ===================================================== -->
+        <aside id="layout-menu" class="layout-menu menu-vertical bg-menu-theme">
+          <div class="app-brand demo">
+            <a href="/" class="app-brand-link">
+              <span class="app-brand-logo demo">
+                <i class="bx bx-diamond fs-3 text-primary"></i>
+              </span>
+              <span class="app-brand-text fw-bold ms-2">Rafaela Giorgio 💎</span>
+            </a>
+            <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+              <i class="bx bx-chevron-left bx-sm align-middle"></i>
+            </a>
+          </div>
+
+          <div class="menu-inner-shadow"></div>
+
+          <ul class="menu-inner py-1">
+            <li class="menu-item">
+              <a href="/clientes/pagina" class="menu-link">
+                <i class="menu-icon bx bx-user"></i>
+                <div>Clientes</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon bx bx-package"></i>
+                <div>Produtos</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item">
+                  <a href="/fornecedores" class="menu-link"><div>Fornecedor</div></a>
+                </li>
+                <li class="menu-item">
+                  <a href="/produtos" class="menu-link"><div>Cadastro de Produto</div></a>
+                </li>
+                <li class="menu-item">
+                  <a href="/etiquetas" class="menu-link"><div>Gerar Etiqueta</div></a>
+                </li>
+              </ul>
+            </li>
+
+            <!-- 🆕 NOVO ITEM - Catálogo de Vendas -->
+            <li class="menu-item">
+              <a href="/catalogo" class="menu-link" target="_blank">
+                <i class="menu-icon bx bx-store"></i>
+                <div>Catálogo de Vendas</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="/vendas/pagina" class="menu-link">
+                <i class="menu-icon bx bx-cart-alt"></i>
+                <div>Vendas</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="/usuarios/pagina" class="menu-link">
+                <i class="menu-icon bx bx-id-card"></i>
+                <div>Usuários do Sistema</div>
+              </a>
+            </li>
+
+            <li class="menu-item">
+              <a href="javascript:void(0);" class="menu-link menu-toggle">
+                <i class="menu-icon bx bx-bar-chart-alt-2"></i>
+                <div>Relatórios de Venda</div>
+              </a>
+              <ul class="menu-sub">
+                <li class="menu-item"><a href="/relatorios/fechamento" class="menu-link"><div>Fechamento</div></a></li>
+                <li class="menu-item"><a href="/relatorios/lucro" class="menu-link"><div>Lucro</div></a></li>
+                <li class="menu-item"><a href="/relatorios/recebimento" class="menu-link"><div>Recebimento</div></a></li>
+                <li class="menu-item"><a href="/relatorios/fatura" class="menu-link"><div>Fatura</div></a></li>
+              </ul>
+            </li>
+          </ul>
+        </aside>
+
+        <div id="menuOverlay" class="menu-overlay"></div>
+
+        <div class="layout-page">
+          <!-- ===================================================== -->
+          <!-- 🟨 BARRA SUPERIOR COM BOTÃO SAIR (CORRIGIDO) -->
+          <!-- ===================================================== -->
+          <nav class="layout-navbar navbar navbar-expand-xl bg-navbar-theme shadow-sm">
+            <div class="container-fluid d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center">
+                <i id="menuToggle" class="bx bx-menu-alt-left d-xl-none"></i>
+                <h5 class="m-0">Painel — <span id="nomeUsuario">Usuário</span></h5>
+              </div>
+
+              <div class="d-flex align-items-center">
+                <a href="#" id="logoutBtn" class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1 px-3">
+                  <i class="bx bx-log-out"></i>
+                  <span class="d-none d-md-inline">Sair</span>
+                </a>
+              </div>
+            </div>
+          </nav>
+
+          <div class="content-wrapper">
+            <div class="container-xxl flex-grow-1 container-p-y">
+              {% block content %}{% endblock %}
+            </div>
+
+            <footer class="text-center py-3 text-muted small">
+              © 2025 Rafaela Giorgio Acessórios — Sistema SemiJoias 💎
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS Core -->
+    <script src="{{ url_for('static', path='vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/helpers.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/menu.js') }}"></script>
+    <script src="{{ url_for('static', path='js/config.js') }}"></script>
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+
+    <!-- ⚠️ SweetAlert2 (global) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Função global de autenticação -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nome = localStorage.getItem("usuario_nome") || "Usuário";
+        const elNome = document.getElementById("nomeUsuario");
+        if (elNome) elNome.textContent = nome;
+
+        const toggle = document.getElementById("menuToggle");
+        const overlay = document.getElementById("menuOverlay");
+        const closeMenu = () => document.body.classList.remove("menu-open");
+
+        toggle?.addEventListener("click", () => document.body.classList.toggle("menu-open"));
+        overlay?.addEventListener("click", closeMenu);
+        document.addEventListener("keydown", (e) => e.key === "Escape" && closeMenu());
+        window.addEventListener("resize", () => window.innerWidth >= 992 && closeMenu());
+
+        const logoutBtn = document.getElementById("logoutBtn");
+        logoutBtn?.addEventListener("click", (e) => {
+          e.preventDefault();
+          localStorage.clear();
+          window.location.href = "/login";
+        });
+      });
+
+      async function apiFetch(url, options = {}) {
+        const token = localStorage.getItem("token");
+        const headers = {
+          "Authorization": `Bearer ${token || ""}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {}),
+        };
+
+        const resposta = await fetch(url, { ...options, headers });
+
+        if (resposta.status === 401) {
+          console.warn("🔒 Sessão expirada. Redirecionando...");
+          localStorage.clear();
+          Swal.fire({
+            icon: "warning",
+            title: "Sessão expirada",
+            text: "Faça login novamente.",
+          }).then(() => (window.location.href = "/login"));
+          return null;
+        }
+
+        return resposta;
+      }
+    </script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

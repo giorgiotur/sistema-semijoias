@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catálogo | Rafaela Giorgio Acessórios 💎</title>
+
+<!-- 🎠 Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<!-- 💎 Bootstrap CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+<!-- 🎨 Ícones Boxicons -->
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+<!-- 📷 Leitor de código -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+:root {
+  --violeta: #6f42c1;
+  --dourado: #c49b63;
+  --cinza-claro: #f8f8f8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Poppins",sans-serif;background-color:var(--cinza-claro);color:#333}
+
+/* ==========================
+   💎 Cabeçalho
+========================== */
+header{
+  background:#fff;
+  padding:18px 16px 10px;
+  border-bottom:1px solid #eee;
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+header .logo{height:140px;margin-bottom:6px;border-radius:10px;}
+header .nome-loja{
+  font-weight:700;
+  font-size:24px;
+  color:var(--violeta);
+  text-align:center;
+  letter-spacing:0.4px;
+  margin-bottom:6px;
+}
+
+/* ==========================
+   🔍 Busca + botão único
+========================== */
+.busca{padding:12px 16px}
+.busca-wrapper{display:flex;gap:8px;align-items:center;position:relative;}
+.busca input{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:14px;
+}
+
+/* Botão único */
+.btn-busca-unica{
+  background:var(--violeta);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:18px;
+  cursor:pointer;
+  transition:all .3s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.btn-busca-unica:hover{background:#58339c;transform:scale(1.05);}
+
+/* Menu flutuante */
+.menu-busca-opcoes{
+  display:none;
+  position:absolute;
+  right:0;
+  top:48px;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:8px;
+  box-shadow:0 4px 10px rgba(196,155,99,0.35);
+  z-index:200;
+  overflow:hidden;
+  animation:fadeIn .25s ease-out;
+}
+.menu-busca-opcoes button{
+  display:block;
+  width:100%;
+  background:none;
+  border:none;
+  text-align:left;
+  padding:10px 14px;
+  font-size:14px;
+  color:#444;
+  cursor:pointer;
+  transition:background .2s ease;
+}
+.menu-busca-opcoes button:hover{background:#f8f8f8;color:var(--violeta);}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(-4px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ==========================
+   💍 Grade de produtos
+========================== */
+.produtos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+  padding:20px;
+}
+@media (min-width:992px){.produtos{grid-template-columns:repeat(3,1fr);}}
+@media (min-width:1400px){.produtos{grid-template-columns:repeat(4,1fr);}}
+
+/* ==========================
+   🧱 Card de produto
+========================== */
+.card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+  transition:.2s;
+}
+.card:hover{transform:scale(1.01);}
+.swiper{width:100%;height:240px;border-radius:10px;overflow:hidden}
+.swiper-slide img{width:100%;height:240px;object-fit:cover}
+.swiper-pagination-bullet{background:var(--violeta);opacity:.4}
+.swiper-pagination-bullet-active{opacity:1;background:var(--dourado)}
+
+.descricao{padding:12px 14px}
+.descricao h3{font-size:16px;color:var(--violeta);margin-bottom:6px}
+.descricao p{font-size:13px;color:#555;margin-bottom:8px}
+.descricao .preco{font-weight:700;color:var(--dourado);font-size:20px;margin-bottom:4px;text-shadow:0 1px 3px rgba(0,0,0,0.1);}
+.descricao .parcelamento{font-size:13px;color:#444;margin-bottom:8px;font-weight:500}
+.descricao .codigos{font-size:12px;color:#777;line-height:1.4;margin-bottom:8px}
+.descricao .estoque{font-size:12px;color:green;margin-bottom:10px}
+
+/* Botão copiar */
+.btn-copy{
+  background:transparent;
+  border:none;
+  padding:0;
+  margin-left:4px;
+  cursor:pointer;
+  color:var(--violeta);
+  font-size:14px;
+  transition:color 0.2s ease,transform 0.2s ease;
+  vertical-align:middle;
+}
+.btn-copy:hover{color:var(--dourado);transform:scale(1.2);}
+.btn-copy:focus{outline:none;box-shadow:none;}
+
+/* ==========================
+   🎛 Botões principais
+========================== */
+.botoes{display:flex;flex-direction:column;gap:8px}
+.botoes button{width:100%;border:none;border-radius:8px;padding:10px 0;font-size:14px;cursor:pointer;transition:all .3s ease}
+.btn-comprar{background:var(--violeta);color:white}
+.btn-comprar:hover{background:#58339c}
+.btn-detalhes{background:var(--dourado);color:white;font-weight:500}
+.btn-detalhes:hover{background:#b48a55}
+
+/* ==========================
+   💬 WhatsApp
+========================== */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:white;
+  border-radius:50%;
+  width:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+  text-decoration:none;
+  z-index:1000;
+  transition:all .3s ease;
+}
+.whatsapp:hover{transform:scale(1.1);}
+</style>
+</head>
+
+<body>
+<header>
+  <img src="/static/img/logo.png" alt="Logo" class="logo">
+  <div class="nome-loja">Rafaela Giorgio Acessórios 💎</div>
+</header>
+
+<div class="banner text-center py-2" style="background:linear-gradient(90deg,#c49b63,#e2b873);color:#fff;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+  ✨ A elegância que transforma o seu visual</br>Conheça nossas SemiJoias exclusivas! ✨
+</div>
+
+<!-- 🔍 Campo de busca -->
+<div class="busca">
+  <div class="busca-wrapper">
+    <input id="campoBusca" type="text" placeholder="Buscar produto por nome, código ou EAN...">
+
+    <!-- 🔍 Botão principal -->
+    <button id="btnMenuBusca" class="btn-busca-unica" title="Buscar ou Ler Código">🔍</button>
+
+    <!-- 🎛️ Botão de filtro fixo (desktop) -->
+    <button id="btnAbrirFiltrosDesktop" class="btn btn-outline-secondary d-none d-md-inline ms-2"
+            data-bs-toggle="offcanvas" data-bs-target="#offcanvasFiltros"
+            style="border-radius:8px;padding:9px 14px;font-size:18px;">
+      <i class="bx bx-filter-alt"></i>
+    </button>
+
+    <!-- 📋 Menu suspenso -->
+    <div id="menuBuscaOpcoes" class="menu-busca-opcoes">
+      <button id="acaoBuscar">🔍 Buscar</button>
+      <button id="acaoScanner">📷 Ler Código</button>
+      <button id="acaoFiltros" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFiltros">🎛️ Filtrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     🎯 Filtros rápidos (híbrido)
+===================================================== -->
+<style>
+.filtros-rapidos {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.btn-filtro {
+  border: 1px solid var(--dourado);
+  background: white;
+  color: var(--dourado);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+.btn-filtro:hover,
+.btn-filtro.ativo {
+  background: var(--dourado);
+  color: white;
+  box-shadow: 0 2px 6px rgba(196,155,99,0.35);
+  transform: translateY(-1px);
+}
+.filtro-mobile {
+  display: none;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  padding: 14px 10px;
+}
+.filtro-mobile p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 6px;
+}
+.filtro-mobile select {
+  width: 90%;
+  padding: 8px 10px;
+  border: 1px solid var(--dourado);
+  border-radius: 8px;
+  font-size: 14px;
+  color: var(--violeta);
+  background-color: #fff;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .filtros-rapidos { display: none; }
+  .filtro-mobile { display: block; }
+}
+</style>
+
+<div class="filtros-rapidos">
+  <button class="btn-filtro ativo" data-categoria="todos">✨ Todos</button>
+  <button class="btn-filtro" data-categoria="Brincos">💎 Brincos</button>
+  <button class="btn-filtro" data-categoria="Anéis">💍 Anéis</button>
+  <button class="btn-filtro" data-categoria="Pulseiras">🔗 Pulseiras</button>
+  <button class="btn-filtro" data-categoria="Colares">📿 Colares</button>
+</div>
+
+<div class="filtro-mobile">
+  <p>Selecione a categoria e descubra nossas coleções 💎</p>
+  <select id="selectCategoriaMobile">
+    <option value="todos">✨ Todos</option>
+    <option value="Brincos">💎 Brincos</option>
+    <option value="Anéis">💍 Anéis</option>
+    <option value="Pulseiras">🔗 Pulseiras</option>
+    <option value="Colares">📿 Colares</option>
+  </select>
+</div>
+
+<script>
+function filtrarCategoriaRapida(categoria) {
+  const cards = document.querySelectorAll(".produto-card");
+  cards.forEach(card => {
+    const cat = (card.dataset.categoria || "").toLowerCase();
+    card.style.display = (categoria === "todos" || cat === categoria.toLowerCase()) ? "" : "none";
+  });
+}
+document.querySelectorAll(".btn-filtro").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".btn-filtro").forEach(b => b.classList.remove("ativo"));
+    btn.classList.add("ativo");
+    filtrarCategoriaRapida(btn.dataset.categoria);
+  });
+});
+document.getElementById("selectCategoriaMobile").addEventListener("change", e => {
+  filtrarCategoriaRapida(e.target.value);
+});
+</script>
+
+<section id="listaProdutos" class="produtos"></section>
+
+<a href="https://wa.me/556740421140" class="whatsapp" target="_blank">💬</a>
+
+<!-- Modal Detalhes -->
+<div class="modal fade" id="modalDetalhes" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" style="border-radius:12px;">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitulo"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalCorpo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 📷 Modal Scanner -->
+<div class="modal fade" id="scannerModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:12px;">
+      <div class="modal-header">
+        <h5 class="modal-title">📸 Ler Código de Barras</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div id="reader" style="width:100%;"></div>
+        <div id="scannerErro" style="display:none;font-size:14px;color:red;margin-top:10px;text-align:center;">
+          📷 Não foi possível acessar a câmera.<br>Verifique as permissões do navegador.
+        </div>
+        <p style="font-size:13px;color:#777;margin-top:8px;">Aponte a câmera para o código de barras da peça.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Painel lateral e botão flutuante -->
+<style>
+.btn-flutuante-container {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  z-index: 2000;
+  animation: fadeUp 0.6s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.btn-flutuante {
+  border-radius: 50%;
+  background-color: #4CAF50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+  border: none;
+}
+.btn-flutuante i { font-size: 24px; }
+.btn-flutuante:hover { background-color: #43a047; transform: scale(1.08); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="btn-flutuante-container d-md-none">
+  <button class="btn btn-flutuante bg-success" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFiltros">
+    <i class="bx bx-filter-alt"></i>
+  </button>
+</div>
+
+<!-- 🎛️ Offcanvas de filtros -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasFiltros" aria-labelledby="filtrosLabel">
+  <div class="offcanvas-header bg-light">
+    <h5 class="offcanvas-title" id="filtrosLabel"><i class="bx bx-filter-alt"></i> Filtros</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="formFiltrosCatalogo">
+      <div class="mb-3">
+        <label class="form-label">Nome / Código</label>
+        <input type="text" id="filtroNome" class="form-control" placeholder="Digite nome ou código">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Categoria</label>
+        <select id="filtroCategoria" class="form-select">
+          <option value="">Todas</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Fornecedor</label>
+        <select id="filtroFornecedor" class="form-select">
+          <option value="">Todos</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">Preço mín.</label>
+          <input type="number" id="filtroPrecoMin" class="form-control" placeholder="R$">
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">Preço máx.</label>
+          <input type="number" id="filtroPrecoMax" class="form-control" placeholder="R$">
+        </div>
+      </div>
+      <button type="button" id="btnAplicarFiltros" class="btn btn-primary w-100"><i class="bx bx-search"></i> Aplicar</button>
+      <button type="button" id="btnLimparFiltros" class="btn btn-light w-100 mt-2"><i class="bx bx-reset"></i> Limpar</button>
+    </form>
+  </div>
+</div>
+
+<style>
+  /* ======================================================
+    🎨 Modal de Galeria Refinada (Rafaela Giorgio)
+  ====================================================== */
+  .gallery-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 280px;
+    max-height: 340px;
+    overflow: hidden;
+  }
+
+  .gallery-top img {
+    width: auto;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* Thumbs refinadas */
+  .gallery-thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .gallery-thumbs img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .gallery-thumbs img:hover {
+    transform: scale(1.05);
+    border-color: #c49b63;
+  }
+
+  .gallery-thumbs .swiper-slide-thumb-active img {
+    border-color: #c49b63;
+    box-shadow: 0 0 6px rgba(196,155,99,0.5);
+  }
+</style>
+
+
+<footer class="text-center py-3 text-muted small bg-light mt-5">
+  © 2025 Rafaela Giorgio Acessórios — Sistema SemiJoias 💎
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="/static/js/catalogo.js"></script>
+
+</body>
+</html>

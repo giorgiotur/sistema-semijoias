@@ -1,0 +1,236 @@
+{% extends "layouts/base_sneat.html" %}
+{% block content %}
+
+<!-- 📋 Cabeçalho -->
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+  <h4 class="fw-bold app-brand-text mb-0 text-center text-md-start w-100">
+    <i class="bx bx-user"></i> Clientes
+  </h4>
+  <!-- 🖥️ Botão desktop -->
+  <div class="text-center text-md-end w-100 w-md-auto d-none d-md-block">
+    <button class="btn btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#modalNovoCliente">
+      <i class="bx bx-plus"></i> Novo Cliente
+    </button>
+  </div>
+</div>
+
+<!-- 🔍 Campo de Busca -->
+<div class="input-group mb-3">
+  <span class="input-group-text bg-light"><i class="bx bx-search"></i></span>
+  <input type="text" id="campoBusca" class="form-control" placeholder="Pesquisar cliente..." />
+</div>
+
+<!-- 📋 Lista de Clientes -->
+<div class="card">
+  <div class="card-header bg-white">
+    <h6 class="mb-0" style="color:var(--gold-hover);">
+      <i class="bx bx-list-ul"></i> Lista de Clientes
+    </h6>
+  </div>
+
+  <div class="card-body p-2 p-md-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0" id="tabelaClientes">
+        <thead class="table-light d-none d-md-table-header-group">
+          <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>E-mail</th>
+            <th>Telefone</th>
+            <th>Cidade</th>
+            <th>UF</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- 📱 Botão flutuante (mobile) -->
+<div class="btn-flutuante-container d-md-none">
+  <button class="btn btn-flutuante" data-bs-toggle="modal" data-bs-target="#modalNovoCliente">
+    <i class="bx bx-plus"></i>
+    <span class="label">Novo</span>
+  </button>
+</div>
+
+<!-- 🪟 Modal Novo / Editar Cliente -->
+<div class="modal fade" id="modalNovoCliente" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+
+    <div class="modal-content border-0 shadow-sm">
+      <div class="modal-header" style="background:#fffdf8;">
+        <h5 id="titulo-modal-cliente" class="modal-title" style="color:var(--gold-hover);">
+          <i class="bx bx-user-plus"></i> Novo Cliente
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form id="formNovoCliente" class="needs-validation" data-modo="novo" novalidate>
+        <input type="hidden" id="cliente-id" />
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6 col-12">
+              <label class="form-label">Nome Completo</label>
+              <input type="text" class="form-control" id="nome" required />
+            </div>
+            <div class="col-md-6 col-12">
+              <label class="form-label">CPF</label>
+              <input type="text" class="form-control" id="cpf" placeholder="000.000.000-00" required />
+            </div>
+
+            <div class="col-md-4 col-12">
+              <label class="form-label">Data de Nascimento</label>
+              <input type="date" class="form-control" id="data_nascimento" />
+            </div>
+
+            <div class="col-md-8 col-12">
+              <label class="form-label">E-mail</label>
+              <input type="email" class="form-control" id="email" required />
+            </div>
+
+            <div class="col-md-6 col-12">
+              <label class="form-label">Telefone</label>
+              <input type="text" class="form-control" id="telefone" placeholder="(00) 00000-0000" required />
+            </div>
+
+            <div class="col-md-4 col-12">
+              <label class="form-label">CEP</label>
+              <input type="text" class="form-control" id="cep" placeholder="00000-000" maxlength="9" />
+            </div>
+
+            <div class="col-md-6 col-12">
+              <label class="form-label">Logradouro</label>
+              <input type="text" class="form-control" id="logradouro" />
+            </div>
+
+            <div class="col-md-2 col-12">
+              <label class="form-label">N°</label>
+              <input type="text" class="form-control" id="numero" />
+            </div>
+
+            <div class="col-md-4 col-12">
+              <label class="form-label">Bairro</label>
+              <input type="text" class="form-control" id="bairro" />
+            </div>
+
+            <div class="col-md-6 col-12">
+              <label class="form-label">Cidade</label>
+              <input type="text" class="form-control" id="cidade" />
+            </div>
+
+            <div class="col-md-2 col-12">
+              <label class="form-label">UF</label>
+              <input type="text" class="form-control text-uppercase" id="uf" maxlength="2" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button id="botao-salvar" type="submit" class="btn btn-primary">Salvar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- 🚀 Script externo -->
+<script src="{{ url_for('static', path='js/clientes.js') }}"></script>
+
+<!-- 🎨 Estilos mobile e botões de ação -->
+<style>
+/* ====== Botões da tabela ====== */
+.table .btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px !important;
+  padding: 0 !important;
+}
+
+.btn-outline-primary i {
+  font-size: 20px;
+  color: #4b4ded;
+}
+
+.btn-outline-danger i {
+  font-size: 20px;
+  color: #e23c39;
+}
+
+.btn-outline-primary:hover i,
+.btn-outline-danger:hover i {
+  color: white;
+}
+
+/* ====== Botão flutuante (mobile) ====== */
+.btn-flutuante-container {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  z-index: 2000;
+}
+
+.btn-flutuante {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bs-primary);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+}
+
+.btn-flutuante:hover {
+  transform: translateY(-2px);
+}
+
+.btn-flutuante i {
+  font-size: 20px;
+}
+
+.btn-flutuante .label {
+  font-weight: 500;
+  margin-left: 8px;
+  font-size: 15px;
+}
+
+/* 🔹 Tabela mobile: empilhamento */
+@media (max-width: 768px) {
+  table thead {
+    display: none;
+  }
+
+  table tbody tr {
+    display: block;
+    margin-bottom: 0.75rem;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+
+  table tbody tr td {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border: none;
+  }
+
+  table tbody tr td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #777;
+  }
+}
+</style>
+
+{% endblock %}

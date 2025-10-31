@@ -1,0 +1,927 @@
+{% extends "layouts/base_sneat.html" %}
+{% block content %}
+
+<style>
+  /* =====================================================
+  🎨 VARIÁVEIS GERAIS E BASE
+  ===================================================== */
+  :root {
+    --violeta: #6f42c1;
+    --dourado: #c49b63;
+  }
+  body { background-color:#faf9ff; font-family: 'Inter', sans-serif; }
+
+  .step { display:none; }
+  .step.active { display:block; }
+
+  .step-card {
+    background:#fff;
+    border-radius:1rem;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+    padding:1.5rem;
+    margin-bottom:1.5rem;
+  }
+
+  /* =====================================================
+  ⚙️ BOTÕES E CORES
+  ===================================================== */
+  .btn { border-radius:10px; font-weight:600; }
+  .btn-violeta {
+    background:var(--violeta); color:#fff; border:none;
+    transition: background .2s ease;
+  }
+  .btn-violeta:hover { background:#5b37a5; color:#fff; }
+
+  /* =====================================================
+  🧭 STEPPER
+  ===================================================== */
+  .stepper-modern {
+    display:flex; justify-content:space-between; align-items:center;
+    gap:.8rem; margin:1rem 0 2rem; overflow-x:auto; scrollbar-width:none;
+  }
+  .stepper-modern::-webkit-scrollbar { display:none; }
+  .stepper-item { flex:1; text-align:center; color:#bbb; position:relative; }
+  .stepper-icon {
+    background:#eee; color:#777; border-radius:50%;
+    width:40px; height:40px; line-height:40px; margin:0 auto 6px;
+    font-size:18px; transition:.2s;
+  }
+  .stepper-item.active,
+  .stepper-item.ativo small { color:var(--violeta); font-weight:600; }
+  .stepper-item.active .stepper-icon,
+  .stepper-item.ativo .stepper-icon {
+    background:var(--violeta); color:#fff; transform:scale(1.1);
+    box-shadow:0 0 6px rgba(111,66,193,.25);
+  }
+
+  /* =====================================================
+  💎 STEP 1 — PRODUTO
+  ===================================================== */
+  #produtoImagem { max-width:200px; max-height:200px; object-fit:contain; }
+  .input-qtd { display:inline-flex; align-items:center; gap:.4rem; }
+  #qtdProduto { width:70px; text-align:center; font-weight:600; }
+
+  /* =====================================================
+  👤 STEP 2 — CLIENTE
+  ===================================================== */
+  #step2 h6 { font-weight:700; color:var(--violeta); }
+  #btnBuscarCliente { background:var(--violeta); color:#fff; border:none; border-radius:12px; }
+  #btnBuscarCliente:hover { background:#5b37a5; }
+
+  /* =====================================================
+  💳 STEP 3 — PAGAMENTO
+  ===================================================== */
+  .pagamento-card {
+    border-radius:1rem; box-shadow:0 4px 10px rgba(0,0,0,.05);
+    transition:.3s; flex:1; min-width:200px;
+  }
+  .pagamento-card:hover { transform:translateY(-3px); }
+  .pagamento-card.selecionado {
+    border:2px solid var(--violeta);
+    box-shadow:0 0 12px rgba(111,66,193,.25);
+  }
+
+  /* =====================================================
+  🧾 STEP 4 — PROMISSÓRIA
+  ===================================================== */
+  #step4 .form-check-label { font-weight:600; }
+  #statusPromissoria .alert { font-size:.9rem; }
+
+  /* =====================================================
+  🧮 STEP 5 — RESUMO FINAL
+  ===================================================== */
+  #step5 .card {
+    border-radius:1rem;
+    box-shadow:0 4px 12px rgba(0,0,0,.05);
+    border:1px solid rgba(111,66,193,.08);
+  }
+  #step5 h6 { font-weight:700; color:var(--violeta); }
+  #step5 .card-body { padding:1.2rem 1.4rem; }
+  #blocoLinksPagamento a {
+    display:inline-block; margin:.4rem 0;
+    border-radius:10px; font-weight:600;
+  }
+  @media(max-width:768px){
+    #step5 .card{margin-bottom:1rem;}
+    #btnConcluirVenda,#btnVoltarPromissoria{
+      font-size:.95rem; padding:.75rem;
+    }
+  }
+
+  /* =====================================================
+  📱 MOBILE ADAPTIVE
+  ===================================================== */
+  @media(max-width:768px){
+    .btn { width:100%; margin-bottom:.5rem; }
+    .stepper-icon { width:34px; height:34px; line-height:34px; font-size:15px; }
+    .pagamento-opcoes{flex-direction:column;}
+  }
+
+  /* =====================================================
+  💻 DESKTOP AJUSTES
+  ===================================================== */
+  @media(min-width:992px){
+    .container{max-width:900px; margin:0 auto;}
+    .step-card{padding:2rem 3rem;}
+    #step5{max-width:700px; margin:0 auto;}
+    #step5 .btn{font-size:1rem; padding:.75rem 0;}
+  }
+
+</style>
+
+<div class="container py-3">
+  <h4 class="text-center mb-2 fw-bold"><i class="bx bx-shopping-bag text-violeta"></i> Nova Venda</h4>
+
+  <div class="stepper-modern mb-4">
+    <div class="stepper-item active" data-step="step1">
+      <div class="stepper-icon"><i class="bx bx-gift"></i></div>
+      <small>Produto</small>
+    </div>
+    <div class="stepper-item" data-step="step2">
+      <div class="stepper-icon"><i class="bx bx-user"></i></div>
+      <small>Cliente</small>
+    </div>
+    <div class="stepper-item" data-step="step3">
+      <div class="stepper-icon"><i class="bx bx-credit-card"></i></div>
+      <small>Pagamento</small>
+    </div>
+    <div class="stepper-item" data-step="step4">
+      <div class="stepper-icon"><i class="bx bx-file"></i></div>
+      <small>Promissória</small>
+    </div>
+    <div class="stepper-item" data-step="step5">
+      <div class="stepper-icon"><i class="bx bx-check-circle"></i></div>
+      <small>Finalizar</small>
+    </div>
+  </div>
+
+
+    <!-- Modal Visualização Ampliada -->
+    <div class="modal fade" id="modalImagemProduto" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+          <div class="modal-header border-0">
+            <h6 class="modal-title fw-bold text-violeta" id="tituloModalImagem">Visualização</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body text-center">
+            <img id="imagemAmpliada" src="" alt="Imagem ampliada do produto"
+                class="img-fluid rounded shadow-sm" style="max-height:500px; object-fit:contain;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- 1️⃣ Produto -->
+    <div class="step-card step active" id="step1">
+      <div class="card border-0 shadow-sm p-3 rounded-4">
+        
+        <!-- Imagem do produto -->
+        <div class="text-center mb-3">
+          <img id="produtoImagem" src="/static/img/no-image.png"
+              class="img-fluid rounded shadow-sm"
+              alt="Imagem do produto"
+              style="max-width:200px; max-height:200px; object-fit:contain;">
+        </div>
+
+        <!-- Nome e descrição -->
+        <h5 id="produtoNome" class="fw-bold text-violeta mb-1 text-center">
+          Produto selecionado
+        </h5>
+        <p id="produtoDescricao" class="text-muted small text-center">
+          Selecione um produto para iniciar a venda.
+        </p>
+
+        <!-- Valor -->
+        <p id="produtoPreco" class="fw-bold text-center fs-4 text-violeta mb-2">
+          R$ 0,00
+        </p>
+
+        <!-- Quantidade -->
+        <div class="text-center mb-3">
+          <label class="fw-semibold d-block mb-2">
+            Qtde disponível: <span id="estoqueDisponivel">--</span>
+          </label>
+          <div class="d-inline-flex align-items-center justify-content-center" style="gap:6px;">
+            <button type="button" id="btnDiminuirQtd"
+                    class="btn btn-light border fw-bold"
+                    style="border-radius:50%; width:32px; height:32px; line-height:1; padding:0;">−</button>
+
+            <input type="number" id="qtdProduto"
+                  class="form-control text-center fw-semibold"
+                  value="1" min="1"
+                  style="width:80px; border-radius:12px;"
+            >
+
+            <button type="button" id="btnAumentarQtd"
+                    class="btn btn-light border fw-bold"
+                    style="border-radius:50%; width:32px; height:32px; line-height:1; padding:0;">+</button>
+          </div>
+        </div>
+
+        <!-- Botão avançar -->
+        <div class="text-center mt-3">
+          <button class="btn btn-violeta w-50" id="btnAvancarProduto">
+            Próximo ➡️
+          </button>
+        </div>
+
+        <!-- Campos ocultos -->
+        <input type="hidden" id="produtoId" name="produto_id" value="">
+        <input type="hidden" id="produtoPrecoValor" name="produto_preco" value="">
+      </div>
+    </div>
+
+
+  <!-- 2️⃣ Cliente -->
+  <div class="step-card step" id="step2">
+    <h6 class="fw-bold text-violeta mb-3 text-center">
+        👤 Cliente
+    </h6>
+
+    <p class="text-muted text-center small mb-4">
+        Informe o CPF do cliente para buscar ou cadastrar.
+    </p>
+
+    <div class="px-3">
+        <div class="input-group rounded-pill shadow-sm mb-3">
+        <span class="input-group-text bg-white border-end-0">
+            <i class="bx bx-id-card text-violeta"></i>
+        </span>
+        <input 
+            type="text" 
+            id="cpfCliente" 
+            class="form-control border-start-0" 
+            placeholder="Digite o CPF" 
+            maxlength="14"
+            style="border:none;"
+        >
+        </div>
+
+        <div class="text-center">
+            <button class="btn btn-violeta w-30 py-2 mb-3" id="btnBuscarCliente">
+                🔍 Buscar Cliente
+            </button>
+        </div>
+
+
+        <div id="resultadoCliente" class="text-center small text-muted mb-3"></div>
+
+        <button class="btn btn-outline-primary w-100 mb-3" id="btnNovoCliente" style="display:none;">
+        ➕ Cadastrar Novo Cliente
+        </button>
+
+        <div class="d-flex gap-2">
+        <button class="btn btn-outline-secondary w-100" id="btnVoltarProduto">⬅️ Voltar</button>
+        <button class="btn btn-violeta w-100" id="btnAvancarCliente">Próximo ➡️</button>
+        </div>
+    </div>
+    </div>
+
+
+  <!-- Modal Novo Cliente -->
+
+    <div class="modal fade" id="modalNovoCliente" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content rounded-4">
+        <div class="modal-header bg-light border-0">
+            <h6 class="modal-title fw-bold">🧍‍♀️ Novo Cliente</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+            <form id="formNovoCliente">
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="nomeCliente" placeholder="Nome completo">
+                <label>Nome completo</label>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-6 form-floating">
+                <input type="text" class="form-control" id="cpfNovoCliente" placeholder="CPF" maxlength="14">
+                <label>CPF</label>
+                </div>
+                <div class="col-6 form-floating">
+                <input type="tel" class="form-control" id="telefoneCliente" placeholder="Telefone">
+                <label>Telefone</label>
+                </div>
+            </div>
+
+            <div class="form-floating mt-2">
+                <input type="email" class="form-control" id="emailCliente" placeholder="E-mail">
+                <label>E-mail</label>
+            </div>
+
+            <!-- 🔹 Novo Campo: Data de Nascimento -->
+            <div class="form-floating mt-2">
+                <input type="date" class="form-control" id="dataNascimentoCliente" placeholder="Data de Nascimento">
+                <label>Data de Nascimento</label>
+            </div>
+
+            <hr class="my-3">
+            <h6 class="fw-bold text-violeta mb-2">📍 Endereço</h6>
+
+            <!-- CEP automático -->
+            <div class="position-relative mb-3">
+                <input type="text" class="form-control" id="cepCliente" placeholder="00000-000" maxlength="9">
+                <div id="spinnerCep" class="position-absolute top-50 end-0 translate-middle-y me-3" style="display:none;">
+                <div class="spinner-border spinner-border-sm text-violeta" role="status"></div>
+                </div>
+            </div>
+
+            <div class="form-floating mb-2">
+                <input type="text" class="form-control" id="logradouroCliente" placeholder="Logradouro">
+                <label>Logradouro</label>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-6 form-floating">
+                <input type="text" class="form-control" id="bairroCliente" placeholder="Bairro">
+                <label>Bairro</label>
+                </div>
+                <div class="col-6 form-floating">
+                <input type="text" class="form-control" id="numeroCliente" placeholder="Número">
+                <label>Número</label>
+                </div>
+            </div>
+
+            <div class="row g-2 mt-2">
+                <div class="col-8 form-floating">
+                <input type="text" class="form-control" id="cidadeCliente" placeholder="Cidade">
+                <label>Cidade</label>
+                </div>
+                <div class="col-4 form-floating">
+                <input type="text" class="form-control" id="ufCliente" placeholder="UF" maxlength="2">
+                <label>UF</label>
+                </div>
+            </div>
+            </form>
+        </div>
+
+        <!-- Rodapé aprimorado -->
+        <div class="modal-footer border-0 d-flex flex-column gap-2">
+            <button type="button" class="btn w-100 fw-semibold py-2"
+            style="background:#f8f8f8;border:1px solid #ddd;color:#555;border-radius:12px;"
+            data-bs-dismiss="modal">❌ Cancelar</button>
+
+            <button type="button" class="btn w-100 fw-semibold py-2 text-white"
+            style="background:var(--violeta);border:none;border-radius:12px;"
+            id="btnSalvarCliente">💾 Salvar Cliente</button>
+        </div>
+        </div>
+    </div>
+    </div>
+
+
+    <!-- 3️⃣ Pagamento -->
+    <div class="step-card step" id="step3">
+      <h6 class="fw-bold text-violeta mb-3 text-center">
+        💳 Pagamento
+      </h6>
+
+      <form id="formPagamento" class="mt-3 px-2">
+        <!-- 🔸 Forma de Pagamento -->
+        <div class="form-floating mb-4">
+          <select id="tipoPagamento" class="form-select">
+            <option value="" selected disabled>Selecione a forma de pagamento</option>
+            <option value="pix_asaas">Pix (Asaas)</option>
+            <option value="dinheiro">Dinheiro (à vista)</option>
+            <option value="boleto_asaas">Boleto (Asaas)</option>
+            <option value="cartao_asaas">Cartão de Crédito (Asaas)</option>
+            <option value="permuta">Permuta</option>
+          </select>
+          <label for="tipoPagamento"><i class="bx bx-wallet"></i> Forma de Pagamento</label>
+        </div>
+
+        <!-- 💵 Tipo de Entrada -->
+        <div id="blocoEntrada" class="d-none">
+          <div class="form-floating mb-3">
+            <select id="tipoEntrada" class="form-select">
+              <option value="" selected>Selecione o tipo de entrada</option>
+              <option value="sem_entrada">Sem entrada 🚫</option>
+              <option value="pix">Pix 💠</option>
+              <option value="dinheiro">Dinheiro 💵</option>
+            </select>
+            <label for="tipoEntrada"><i class="bx bx-money"></i> Tipo de Entrada</label>
+          </div>
+
+          <div class="form-floating mb-4">
+            <input type="number" id="valorEntrada" class="form-control" placeholder="Valor da entrada" min="0" step="0.01">
+            <label for="valorEntrada"><i class="bx bx-money"></i> Valor da Entrada</label>
+          </div>
+        </div>
+
+        <!-- 💸 Desconto -->
+        <div id="blocoDesconto" class="mt-4 d-none">
+          <div class="form-floating mb-3">
+            <input type="number" id="descontoPercent" class="form-control" placeholder="0" min="0" max="100" step="0.01">
+            <label for="descontoPercent"><i class="bx bx-down-arrow-circle"></i> Desconto (%)</label>
+          </div>
+
+          <div class="form-floating">
+            <input type="text" id="motivoDesconto" class="form-control" placeholder="Motivo do desconto">
+            <label for="motivoDesconto"><i class="bx bx-edit-alt"></i> Motivo do Desconto</label>
+          </div>
+        </div>
+
+        <!-- 📅 Parcelas -->
+        <div id="blocoParcelas" class="form-floating mt-4 d-none">
+          <select id="parcelasPagamento" class="form-select">
+            <option value="" selected>Selecione o número de parcelas</option>
+            {% for i in range(1, 7) %}
+            <option value="{{ i }}">{{ i }}x s/ juros</option>
+            {% endfor %}
+          </select>
+          <label for="parcelasPagamento"><i class="bx bx-calendar"></i> Parcelamento</label>
+        </div>
+
+        <!-- 💰 Resumo -->
+        <div class="card mt-4 border-0 shadow-sm">
+          <div class="card-body bg-light rounded-3">
+            <h6 class="fw-bold text-violeta mb-3">
+              <i class="bx bx-receipt"></i> Resumo do Pagamento
+            </h6>
+            <div class="row text-center mb-2">
+              <div class="col">
+                <p class="small text-muted mb-1">Valor Bruto</p>
+                <h6 id="valorBrutoPagamento" class="fw-bold text-dark">R$ 0,00</h6>
+              </div>
+              <div class="col">
+                <p class="small text-muted mb-1">Valor Líquido</p>
+                <h6 id="valorLiquidoPagamento" class="fw-bold text-success">R$ 0,00</h6>
+              </div>
+            </div>
+            <div class="text-center mt-3">
+              <div id="mensagemPagamento" class="small text-muted">
+                Selecione uma forma de pagamento para ver detalhes.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🧭 Navegação -->
+        <div class="d-flex gap-2 mt-4">
+          <button type="button" class="btn btn-outline-secondary w-50" id="btnVoltarCliente">⬅️ Voltar</button>
+          <button type="button" class="btn btn-violeta w-50" id="btnAvancarPagamento">Próximo ➡️</button>
+        </div>
+      </form>
+    </div>
+
+
+  <!-- 4️⃣ Promissória -->
+  <div class="step-card step" id="step4">
+    <h6 class="fw-bold text-violeta mb-3">4️⃣ Nota Promissória</h6>
+    <div class="text-center">
+      <i class="bx bx-envelope-open fs-1 text-violeta mb-3"></i>
+      <p class="fw-semibold">
+        A promissória é opcional e disponível apenas para vendas via boleto.
+      </p>
+      <p class="text-muted small mb-3">
+        Clique abaixo se desejar gerar a promissória digital.<br>
+        Ela será criada automaticamente no resumo final da venda.
+      </p>
+
+      <div class="form-check d-flex justify-content-center mb-3">
+        <input class="form-check-input me-2" type="checkbox" id="gerarPromissoria">
+        <label class="form-check-label fw-semibold" for="gerarPromissoria">
+          Desejo gerar e enviar a promissória para assinatura digital
+        </label>
+      </div>
+
+      <!-- ✅ Área para mensagens dinâmicas -->
+      <div id="statusPromissoria" class="mt-3"></div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+      <button class="btn btn-outline-secondary w-100" id="btnVoltarPagamento">⬅️ Voltar</button>
+      <button class="btn btn-violeta w-100" id="btnAvancarFinalizacao">Próximo ➡️</button>
+    </div>
+  </div>
+
+  <!-- ================= STEP 5 — RESUMO FINAL ================= -->
+  <div class="step-card step" id="step5">
+    <h6 class="fw-bold text-violeta mb-3 text-center">
+      5️⃣ Resumo da Venda — Conferência Final
+    </h6>
+
+    <!-- 💎 Produto -->
+    <div class="card mb-3 shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="fw-bold"><i class="bx bx-diamond"></i> Produto</h6>
+        <div id="resumoProduto" class="small text-muted">
+          <!-- preenchido dinamicamente -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 👤 Cliente -->
+    <div class="card mb-3 shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="fw-bold"><i class="bx bx-user"></i> Cliente</h6>
+        <div id="resumoCliente" class="small text-muted"></div>
+      </div>
+    </div>
+
+    <!-- 💳 Pagamento -->
+    <div class="card mb-3 shadow-sm border-0">
+      <div class="card-body">
+        <h6 class="fw-bold"><i class="bx bx-credit-card"></i> Pagamento</h6>
+
+        <!-- Detalhes calculados -->
+        <div id="resumoPagamentoDetalhes" class="small text-muted mb-3">
+          <!-- tipo, entrada, desconto, saldo, parcelas -->
+        </div>
+
+        <!-- Links de pagamento -->
+        <div id="blocoLinksPagamento" class="mt-3 text-center">
+          <!-- preenchido dinamicamente com links do Asaas e Clicksign -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ Confirmação Final -->
+    <div class="card mb-0 shadow-sm border-0">
+      <div class="card-body text-center">
+        <h6 class="fw-bold text-success"><i class="bx bx-check-circle"></i> Confirmação Final</h6>
+        <p class="small text-muted mb-3">
+          Revise as informações antes de concluir.<br>
+          Ao confirmar, o sistema gerará:<br>
+          • Cobrança Asaas <br>
+          • Promissória digital (se marcada)
+        </p>
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-outline-secondary w-50" id="btnVoltarPromissoria">
+            ⬅️ Voltar
+          </button>
+          <button class="btn btn-success w-50 fw-bold" id="btnConcluirVenda">
+            ✅ Concluir Venda
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+    <!-- ======================================================
+    💠 FINALIZAÇÃO — Pagamento PIX / Boleto / Cartão / Promissória
+    ====================================================== -->
+    <div class="card shadow-sm rounded-4 p-4 mx-auto mt-5 text-center animate__animated animate__fadeIn" 
+        id="resumoVenda" style="max-width:700px; display:none;">
+
+      <!-- ✅ Mensagem de sucesso -->
+      <div class="alert alert-success text-center mb-4">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        Venda concluída com sucesso!<br>
+        <small>Confira abaixo as opções de pagamento e assinatura</small>
+      </div>
+
+      <!-- 🧾 QR Code PIX da entrada -->
+      <div id="blocoQrEntrada" style="display:none;">
+        <h6 class="fw-semibold text-secondary mb-3">💠 Entrada via PIX</h6>
+        <img id="imgQrEntrada" src="" alt="QR Code Pix" class="img-fluid mb-3" style="max-width:240px; border-radius:10px; box-shadow:0 0 8px rgba(0,0,0,0.1);">
+        <p class="small text-muted">Escaneie o QR Code ou copie o código abaixo:</p>
+        <textarea id="codigoPix" readonly class="form-control text-center small mb-2" rows="3"></textarea>
+        <button id="btnCopiarPix" class="btn btn-outline-primary btn-sm mb-3">📋 Copiar código PIX</button>
+      </div>
+
+      <!-- ⚠️ Placeholder / mensagens dinâmicas -->
+      <div id="pixEmptyBox" style="display:none;"></div>
+
+      <!-- 💳 Link do saldo (cartão/boleto) -->
+      <div id="blocoParcelas" class="mt-4" style="display:none;">
+        <h6 class="text-primary mb-2">💳 Pagamento do Saldo</h6>
+        <p class="small text-muted">Acesse o link abaixo para finalizar o pagamento do saldo:</p>
+        <a id="linkParcelas" href="#" target="_blank" class="btn btn-primary rounded-pill px-4 mb-2">🔗 Abrir link de pagamento</a><br>
+        <button id="btnCopiarLink" class="btn btn-outline-secondary btn-sm">📋 Copiar link</button>
+        <button id="btnWhatsAppLink" class="btn btn-outline-success btn-sm ms-1">💬 Enviar via WhatsApp</button>
+      </div>
+
+      <!-- 🧾 Promissória Digital -->
+      <div id="blocoPromissoria" class="mt-4" style="display:none;">
+        <h6 class="text-primary mb-2">🧾 Promissória Digital</h6>
+        <p class="small text-muted">Finalize a assinatura do documento digital:</p>
+        <a id="linkPromissoria" href="#" target="_blank" class="btn btn-outline-success rounded-pill px-4">✍️ Assinar Promissória</a>
+      </div>
+
+      <!-- ℹ️ Rodapé -->
+      <p class="text-muted mt-4 small">
+        Todos os links permanecem ativos até a confirmação do pagamento.
+      </p>
+    </div>
+
+
+    {% endblock %}
+    {% block scripts %}
+    <!-- ✅ Bootstrap Bundle (necessário para o funcionamento dos Modais) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/vendas.js?v=4"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const verificarVenda = setInterval(() => {
+          const vendaPronta = window.venda && typeof window.venda === "object";
+          const containerVisivel = document.getElementById("resumoVenda") &&
+            getComputedStyle(document.getElementById("resumoVenda")).display !== "none";
+
+          if (vendaPronta && containerVisivel) {
+            clearInterval(verificarVenda);
+            console.log("✅ Venda e container visíveis:", venda);
+
+            // ======================================================
+            // 🎯 EXIBIÇÃO CONDICIONAL DOS TIPOS DE PAGAMENTO
+            // ======================================================
+
+            // ✅ CASO 1 — Pagamento via Asaas (PIX / BOLETO / À vista + PIX)
+            if (
+              venda.tipo_pagamento &&
+              (
+                ["pix_asaas", "boleto_asaas", "pix"].includes(venda.tipo_pagamento) ||
+                (venda.tipo_pagamento === "avista" && venda.tipo_entrada === "pix")
+              )
+            ) {
+              atualizarCardPix(venda);
+
+              const btnAtualizar = document.getElementById("btnAtualizarPix");
+              if (btnAtualizar) {
+                btnAtualizar.addEventListener("click", async () => {
+                  if (!venda.id) return;
+                  btnAtualizar.disabled = true;
+                  btnAtualizar.textContent = "Atualizando...";
+                  try {
+                    const resp = await fetch(`/api/vendas/${venda.id}/atualizar-asaas`);
+                    const data = await resp.json();
+                    if (data.asaas_qr_code_url || data.asaas_qr_code_img || data.invoiceUrl) {
+                      venda.asaas_qr_code_img_entrada =
+                        data.asaas_qr_code_url || data.asaas_qr_code_img || null;
+                      venda.asaas_invoice_url = data.invoiceUrl || venda.asaas_invoice_url;
+                      atualizarCardPix(venda);
+                      SwalSafe.fire({
+                        icon: "success",
+                        title: "QR Pix atualizado!",
+                        text: "O código foi atualizado com sucesso. 🚀",
+                        confirmButtonColor: "#6f42c1",
+                      });
+                    } else {
+                      SwalSafe.fire({
+                        icon: "info",
+                        title: "Ainda sem QR Pix",
+                        text: "O Asaas ainda não retornou o QR Code. Tente novamente em alguns segundos.",
+                        confirmButtonColor: "#6f42c1",
+                      });
+                    }
+                  } catch (err) {
+                    SwalSafe.fire("Erro", "Não foi possível atualizar o QR Pix.", "error");
+                  } finally {
+                    btnAtualizar.disabled = false;
+                    btnAtualizar.textContent = "🔁 Atualizar QR Pix";
+                  }
+                });
+              }
+            }
+
+            // ✅ CASO 2 — Pagamento à vista em dinheiro (sem Asaas)
+            else if (venda.tipo_pagamento === "avista" && venda.tipo_entrada === "dinheiro") {
+              const blocoSemPix = document.getElementById("pixEmptyBox");
+              blocoSemPix.innerHTML = `
+                <div class="alert alert-success text-center py-3 rounded-3 shadow-sm">
+                  💵 <strong>Venda concluída com sucesso!</strong><br>
+                  Pagamento realizado em dinheiro — não há QR Code para exibir.
+                </div>
+              `;
+              blocoSemPix.style.display = "block";
+            }
+
+            // ✅ CASO 3 — Pagamento local (permuta)
+            else if (venda.tipo_pagamento === "permuta" || venda.tipo_pagamento === "local") {
+              const blocoSemPix = document.getElementById("pixEmptyBox");
+              blocoSemPix.innerHTML = `
+                <div class="alert alert-info text-center py-3 rounded-3 shadow-sm">
+                  📦 <strong>Venda finalizada!</strong><br>
+                  Este tipo de pagamento não gera integração com o Asaas.
+                </div>
+              `;
+              blocoSemPix.style.display = "block";
+            }
+
+            // ✅ CASO 4 — Pagamento via Cartão Asaas (com loader e fallback)
+            else if (venda.tipo_pagamento === "cartao_asaas") {
+              const blocoSemPix = document.getElementById("pixEmptyBox");
+
+              // 🔁 Normaliza link
+              const linkPagamento =
+                venda.asaas_invoice_url ||
+                venda.invoiceUrl ||
+                venda.checkout_url ||
+                venda.installment_link ||
+                venda.link ||
+                null;
+
+              // ======================================================
+              // 🕐 CASO 1 — Link ainda não disponível
+              // ======================================================
+              if (!linkPagamento) {
+                blocoSemPix.innerHTML = `
+                  <div class="text-center py-4 animate__animated animate__fadeIn">
+                    <div class="spinner-border text-violeta mb-3" role="status"></div>
+                    <p class="fw-semibold text-secondary mb-2">
+                      ⏳ Gerando link seguro de pagamento no Asaas...
+                    </p>
+                    <p class="small text-muted">
+                      Isso pode levar alguns segundos. Clique abaixo se quiser tentar novamente.
+                    </p>
+                    <button id="btnRecarregarLink" class="btn btn-outline-primary btn-sm mt-2">
+                      🔁 Atualizar link de pagamento
+                    </button>
+                  </div>
+                `;
+                blocoSemPix.style.display = "block";
+
+                // 🔄 Recarrega a venda ao clicar
+                const btnReload = document.getElementById("btnRecarregarLink");
+                btnReload.addEventListener("click", async () => {
+                  btnReload.disabled = true;
+                  btnReload.textContent = "Atualizando...";
+                  try {
+                    const resp = await fetch(`/api/vendas/${venda.id}/atualizar-asaas`);
+                    const data = await resp.json();
+                    if (data.asaas_invoice_url || data.invoiceUrl || data.checkout_url) {
+                      const novoLink =
+                        data.asaas_invoice_url || data.invoiceUrl || data.checkout_url;
+                      SwalSafe.fire({
+                        icon: "success",
+                        title: "Link atualizado!",
+                        text: "O link do checkout foi recuperado com sucesso. 🚀",
+                        confirmButtonColor: "#6f42c1",
+                      });
+                      window.open(novoLink, "_blank");
+                    } else {
+                      SwalSafe.fire({
+                        icon: "info",
+                        title: "Ainda processando...",
+                        text: "O Asaas ainda não retornou o link. Tente novamente em alguns segundos.",
+                        confirmButtonColor: "#6f42c1",
+                      });
+                    }
+                  } catch (err) {
+                    SwalSafe.fire("Erro", "Falha ao tentar recuperar o link Asaas.", "error");
+                  } finally {
+                    btnReload.disabled = false;
+                    btnReload.textContent = "🔁 Atualizar link de pagamento";
+                  }
+                });
+
+                return; // encerra aqui até o link estar disponível
+              }
+
+              // ======================================================
+              // 🟢 CASO 2 — Link já disponível
+              // ======================================================
+              blocoSemPix.innerHTML = `
+                <div class="alert alert-info text-center py-3 rounded-3 shadow-sm animate__animated animate__fadeIn">
+                  <strong>💳 Pagamento via Cartão de Crédito — Checkout Asaas</strong><br>
+                  Seu link de pagamento seguro está disponível abaixo.<br><br>
+                  <a href="${linkPagamento}" target="_blank" class="btn btn-outline-success btn-sm px-4 mb-2">
+                    🔗 Abrir Checkout Asaas
+                  </a><br>
+                  <button id="btnCopiarLinkCartao" class="btn btn-outline-secondary btn-sm">
+                    📋 Copiar link de pagamento
+                  </button>
+                  <button id="btnEnviarWhatsApp" class="btn btn-outline-primary btn-sm ms-1">
+                    💬 Enviar via WhatsApp
+                  </button>
+                </div>
+              `;
+              blocoSemPix.style.display = "block";
+
+              // 📋 Copiar link
+              const btnCopiar = document.getElementById("btnCopiarLinkCartao");
+              btnCopiar.addEventListener("click", () => {
+                navigator.clipboard.writeText(linkPagamento).then(() => {
+                  SwalSafe.fire({
+                    icon: "success",
+                    title: "Link copiado!",
+                    text: "O link foi copiado para a área de transferência.",
+                    confirmButtonColor: "#6f42c1",
+                  });
+                });
+              });
+
+              // 💬 Enviar via WhatsApp
+              const btnWhats = document.getElementById("btnEnviarWhatsApp");
+              btnWhats.addEventListener("click", () => {
+                const msg = encodeURIComponent(
+                  `💳 *Link de Pagamento — Rafaela Giorgio Acessórios*\n\nClique para pagar com segurança:\n${linkPagamento}`
+                );
+                const url = `https://wa.me/?text=${msg}`;
+                window.open(url, "_blank");
+              });
+            }
+
+            // ======================================================
+            // ⚙️ Ações dos botões de link final (Etapa 10)
+            // ======================================================
+            const btnCopiarLink = document.getElementById("btnCopiarLink");
+            const btnWhatsAppLink = document.getElementById("btnWhatsAppLink");
+
+            if (btnCopiarLink) {
+              btnCopiarLink.addEventListener("click", () => {
+                const link = document.getElementById("linkParcelas").href;
+                navigator.clipboard.writeText(link);
+                SwalSafe.fire({
+                  icon: "success",
+                  title: "Link copiado!",
+                  text: "O link foi copiado para a área de transferência. 📋",
+                  confirmButtonColor: "#6f42c1",
+                });
+              });
+            }
+
+            if (btnWhatsAppLink) {
+              btnWhatsAppLink.addEventListener("click", () => {
+                const link = document.getElementById("linkParcelas").href;
+                const msg = encodeURIComponent(
+                  `💳 *Link de Pagamento — Rafaela Giorgio Acessórios*\n\nClique para pagar com segurança:\n${link}`
+                );
+                window.open(`https://wa.me/?text=${msg}`, "_blank");
+              });
+            }
+          }
+        }, 600); // agora espera venda + DOM visível
+      });
+
+      // ======================================================
+      // 🧩 Atualiza visualmente o card de pagamento PIX
+      // ======================================================
+      function atualizarCardPix(venda) {
+        const qrBox = document.getElementById("blocoQrEntrada");
+        const emptyBox = document.getElementById("pixEmptyBox");
+        const imgQr = document.getElementById("imgQrEntrada");
+        const txtPix = document.getElementById("codigoPix");
+        const linkParcelas = document.getElementById("linkParcelas");
+        const blocoParcelas = document.getElementById("blocoParcelas");
+
+        // 🔗 Normaliza link de pagamento (saldo)
+        const linkSaldo =
+          venda.asaas_invoice_url ||
+          venda.installment_link ||
+          venda.checkout_url ||
+          null;
+
+        // 🟢 Entrada PIX com QR Code
+        if (venda.asaas_qr_code_img_entrada) {
+          qrBox.style.display = "block";
+          emptyBox.style.display = "none";
+          imgQr.src = venda.asaas_qr_code_img_entrada;
+          txtPix.value = venda.asaas_pix_code || "";
+        } else {
+          qrBox.style.display = "none";
+          txtPix.value = "";
+        }
+
+        // 📄 Link do saldo (boleto/cartão)
+        if (linkSaldo) {
+          blocoParcelas.style.display = "block";
+          linkParcelas.href = linkSaldo;
+        } else {
+          blocoParcelas.style.display = "none";
+        }
+
+        // 🔒 Aviso quando nada foi gerado ainda
+        if (!venda.asaas_qr_code_img_entrada && !linkSaldo) {
+          emptyBox.style.display = "block";
+          emptyBox.innerHTML = `
+            <div class="alert alert-warning text-center py-3 rounded-3 shadow-sm">
+              ⚠️ Nenhum link de pagamento disponível no momento.<br>
+              Tente atualizar a venda ou verifique mais tarde.
+            </div>
+          `;
+        } else {
+          emptyBox.style.display = "none";
+        }
+
+        // 💵 Entrada em dinheiro
+        if (venda.tipo_entrada === "dinheiro") {
+          const box = document.createElement("div");
+          box.className = "alert alert-success text-center py-3 rounded-3 shadow-sm mt-3";
+          box.innerHTML = `💵 <strong>Entrada registrada em dinheiro.</strong>`;
+          emptyBox.parentNode.insertBefore(box, emptyBox.nextSibling);
+        }
+
+        // ♻️ Permuta (sem integração)
+        if (venda.tipo_pagamento === "permuta") {
+          emptyBox.style.display = "block";
+          emptyBox.innerHTML = `
+            <div class="alert alert-info text-center py-3 rounded-3 shadow-sm">
+              ♻️ Pagamento via permuta — sem cobrança gerada no Asaas.
+            </div>
+          `;
+        }
+      }
+      </script>
+
+
+
+  {% endblock %}
+

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" class="layout-wide customizer-hide" data-assets-path="/static/" data-template="vertical-menu-template-free">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <title>Login | Rafaela Giorgio Acessórios 💎</title>
+    <meta name="description" content="Sistema de Vendas - Rafaela Giorgio Acessórios" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='img/favicon/favicon.ico') }}" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Ícones e CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/fonts/iconify-icons.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/core.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/theme-default.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='css/demo.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='vendor/css/pages/page-auth.css') }}" />
+
+    <!-- Scripts base -->
+    <script src="{{ url_for('static', path='vendor/js/helpers.js') }}"></script>
+    <script src="{{ url_for('static', path='js/config.js') }}"></script>
+
+    <style>
+      :root {
+        --bs-primary: #c49b63 !important;
+        --bs-primary-rgb: 196, 155, 99;
+      }
+      body {
+        font-family: "Public Sans", sans-serif;
+        background-color: #fdfdfd;
+      }
+      h1, h2, h3, h4, h5, .app-brand-text {
+        font-family: "Playfair Display", serif;
+      }
+      .app-brand-text {
+        font-weight: 600;
+        color: #c49b63;
+        font-size: 1.4rem;
+      }
+      .app-brand small {
+        color: #6c757d;
+        font-size: 0.9rem;
+      }
+      .btn-primary {
+        background-color: #c49b63 !important;
+        border-color: #c49b63 !important;
+      }
+      .btn-primary:hover {
+        background-color: #b78f55 !important;
+        border-color: #b78f55 !important;
+      }
+      .text-muted a {
+        color: #c49b63;
+        font-weight: 500;
+      }
+      .text-muted a:hover {
+        text-decoration: underline;
+      }
+      #extraOptions {
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container-xxl">
+      <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+          <div class="card px-sm-6 px-0">
+            <div class="card-body">
+              <!-- Logo -->
+              <div class="app-brand justify-content-center mb-4 text-center">
+                <a href="/" class="app-brand-link gap-2 d-flex flex-column align-items-center">
+                  <img src="{{ url_for('static', path='img/logo.png') }}" alt="Rafaela Giorgio Acessórios"
+                    style="height: 160px; max-height: 50vh; margin-bottom: 1rem; object-fit: contain;" />
+                  <span class="app-brand-text demo fw-bold">Rafaela Giorgio</span>
+                  <small>Sistema de Vendas de Semi-Joias</small>
+                </a>
+              </div>
+
+              <h4 class="mb-1 text-center">Bem-vindo(a)! 👋</h4>
+              <p class="mb-6 text-center">Faça login para acessar o painel de Vendas.</p>
+
+              <!-- 🔐 Formulário de Login -->
+              <form id="loginForm" class="mb-6" autocomplete="off">
+                <div id="alertBox" class="alert alert-danger d-none text-center" role="alert"></div>
+
+                <div class="mb-6">
+                  <label for="email" class="form-label">E-mail</label>
+                  <input type="email" class="form-control" id="email" name="email" placeholder="Digite seu e-mail" required />
+                </div>
+
+                <div class="mb-6 form-password-toggle">
+                  <label class="form-label" for="password">Senha</label>
+                  <div class="input-group input-group-merge">
+                    <input type="password" id="password" class="form-control" name="password" placeholder="••••••••" required />
+                    <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                  </div>
+                </div>
+
+                <div id="extraOptions" class="text-center"></div>
+
+                <div class="mt-4">
+                  <button type="submit" id="btnEntrar" class="btn btn-primary d-grid w-100">Entrar</button>
+                </div>
+              </form>
+
+              <p class="text-center text-muted mb-0" id="footerNote">
+                © 2025 Rafaela Giorgio Acessórios — Sistema SemiJoias
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS Core -->
+    <script src="{{ url_for('static', path='vendor/libs/jquery/jquery.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/libs/popper/popper.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/bootstrap.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/libs/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
+    <script src="{{ url_for('static', path='vendor/js/menu.js') }}"></script>
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+
+   
+    <!-- Script principal -->
+    <script type="module">
+      const form = document.getElementById("loginForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const alertBox = document.getElementById("alertBox");
+      const btn = document.getElementById("btnEntrar");
+      const extraOptions = document.getElementById("extraOptions");
+
+      function showError(msg) {
+        alertBox.textContent = msg || "Erro ao autenticar.";
+        alertBox.classList.remove("d-none");
+      }
+
+      function clearError() {
+        alertBox.classList.add("d-none");
+        alertBox.textContent = "";
+      }
+
+      // ==========================================================
+      // 🔍 Verifica se já existe empresa cadastrada
+      // ==========================================================
+      async function verificarEmpresa() {
+        try {
+          const resp = await fetch("/empresas", { credentials: "include" });
+          const contentType = resp.headers.get("content-type") || "";
+
+          if (resp.status === 401) {
+            extraOptions.innerHTML = `<p class="mt-3 text-danger">Sessão expirada. Faça login novamente.</p>`;
+            return;
+          }
+
+          if (contentType.includes("application/json")) {
+            const empresas = await resp.json();
+            if (empresas.length === 0) {
+              extraOptions.innerHTML = `
+                <p class="mt-3">
+                  Primeira vez aqui?<br>
+                  <a href="/primeiro-acesso" class="text-decoration-none text-primary fw-semibold">
+                    ➜ Criar empresa principal
+                  </a>
+                </p>`;
+            } else {
+              extraOptions.innerHTML = `
+                <div class="form-check d-flex justify-content-center mt-3">
+                  <input class="form-check-input me-2" type="checkbox" id="manterConectado" />
+                  <label class="form-check-label" for="manterConectado">Manter-me conectado</label>
+                </div>`;
+            }
+          }
+        } catch (e) {
+          console.error("Erro ao verificar empresas:", e);
+        }
+      }
+
+      verificarEmpresa();
+
+      // ==========================================================
+      // 🔑 Fluxo de Login com gravação de token JWT
+      // ==========================================================
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearError();
+
+        const email = emailInput.value.trim();
+        const senha = passwordInput.value;
+
+        if (!email || !senha) return showError("Preencha e-mail e senha.");
+
+        btn.disabled = true;
+        btn.innerText = "Entrando...";
+
+        try {
+          const resp = await fetch("/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, senha }),
+          });
+
+          if (!resp.ok) {
+            const erro = await resp.json();
+            throw new Error(erro.detail || "Falha no login.");
+          }
+
+          const data = await resp.json();
+
+          // ✅ Armazena o token JWT no localStorage (para uso em outras páginas)
+          if (data.access_token) {
+            localStorage.setItem("access_token", data.access_token);
+          }
+
+          // 🔁 Redirecionamento após login
+          if (data.precisa_trocar_senha) {
+            window.location.replace("/alterar-senha");
+          } else {
+            window.location.replace("/");
+          }
+        } catch (err) {
+          showError(err?.message || "Erro ao autenticar.");
+        } finally {
+          btn.disabled = false;
+          btn.innerText = "Entrar";
+        }
+      });
+
+      // ==========================================================
+      // 🧹 Limpa mensagens ao digitar novamente
+      // ==========================================================
+      emailInput.addEventListener("input", clearError);
+      passwordInput.addEventListener("input", clearError);
+    </script>
